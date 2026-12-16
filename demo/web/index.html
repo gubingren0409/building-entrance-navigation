@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>门径 · 校园步行导航</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/control.js"></script></head>
+<body><canvas id="map" aria-label="哈佛校园步行地图"></canvas>
+<aside>
+<header><img src="/icon.svg" width="37" alt=""><b>门径</b><span>校园步行导航</span><button id="reset" title="重置" aria-label="重置">↺</button></header>
+<section class="inputs">
+<div class="places">
+<label><i></i><select id="start" aria-label="出发位置"><option value="north">北侧起点</option><option value="west">西侧起点</option><option value="east">东侧起点</option></select></label>
+<label><i></i><select id="scene" aria-label="目标建筑"><option value="U5">怀德纳图书馆 · U5</option><option value="U4">霍顿图书馆 · U4</option></select></label>
+</div>
+<div class="row"><select id="view" aria-label="地图场景"><option value="D1">D1 原始地图</option><option value="C1" selected>C1 隐藏门标</option><option value="C2">C2 移除通路</option></select><select id="user" aria-label="通行条件"><option value="permit_stairs">持证 · 可走台阶</option><option value="ordinary_visitor">普通访客</option><option value="step_free">避开台阶</option></select></div>
+<label class="source">入口来源<select id="source" aria-label="入口来源"><option value="registered">OSM 登记入口</option><option value="history" selected>历史模拟框回放</option><option value="U5_3_N">模拟框 · 北移 3 米</option><option value="roadmid">模拟点 · 道路接近</option><option value="far">模拟 · 竞争候选</option><option value="file">导入外部 JSON</option></select></label>
+<div id="upload" hidden><input id="file" type="file" accept=".json,application/json"><small id="digest"></small></div>
+<p id="hint"></p>
+</section>
+<section id="journey">
+<nav><button data-phase="0">原导航</button><button data-phase="1">继续步行</button><button data-phase="2">出发前对比</button></nav>
+<div id="out" aria-live="polite"></div>
+<button id="action"></button>
+<footer><button id="photo">查看俯瞰图</button><button id="info">结果详情</button></footer>
+</section></aside>
+<div id="tools"><button id="layers" title="图层" aria-label="图层"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8 12 3 22 8 12 13Z M2 12 12 17 22 12 M2 16 12 21 22 16"/></svg></button><div id="switches" hidden></div>
+<button id="fit" title="适配路线" aria-label="适配路线">⌖</button><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
+<div id="legend"></div><div id="credit">© OpenStreetMap contributors · 哈佛校园固定场景</div>
+<dialog><button id="close" aria-label="关闭">×</button><h2></h2><canvas id="image"></canvas><pre></pre></dialog></body></html>
+
+

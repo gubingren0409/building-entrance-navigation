@@ -1,0 +1,108 @@
+"""Loopback-only E9 adapter. All geometry in the map API is EPSG:26919."""
+import os,sys,threading,webbrowser,uuid,traceback,argparse
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit,parse_qs
+ROOT=Path(__file__).resolve().parent
+os.environ['PROJ_NETWORK']='OFF'
+os.chdir(ROOT/'engine')
+sys.path.insert(0,str(Path.cwd()))
+from main import run,raw,tags,ways,P,Point,Polygon,index,sha,json,shape,transform,xy
+LOCK=threading.Lock()
+def basemap():
+    features=[]
+    for i,w in ways.items():
+        t=tags(w)
+        kind='building' if 'building' in t else t.get('highway')
+        if not kind:continue
+        pts=[P[n] for n in w['nodes']]
+        center=None
+        if kind=='building' and len(pts)>3:center=list(Polygon(pts).centroid.coords[0])
+        features.append([i,kind,pts,t.get('name',''),center])
+    trees=[P[n['id']] for n in raw if n['type']=='node' and tags(n).get('natural')=='tree']
+    def roads(view):
+        return {e['way'] for _,_,e in json.loads(Path('data/results/'+view+'_graph.json').read_bytes())}
+    return dict(features=features,trees=trees,index=index,removed=list(roads('C1')-roads('C2')))
+MAP=basemap()
+def image(s):
+    a=index[s]
+    for base in (ROOT/'local',ROOT.parent.parent/'D0_R1_20261215/out'):
+        p=base/a['png_member']
+        if p.is_file() and sha(p)==a['png_sha256']:return p
+def calculate(q,payload):
+    s=q['scene'];v=q['view'];src=q['source'];start=q['start'];user=q['user']
+    if s not in index or start not in ('north','east','west') or user not in ('permit_stairs','ordinary_visitor','step_free'):raise ValueError('选择无效')
+    if v not in ('C1','D1','C2') or (s=='U4' and (v!='C1' or start!='north')):raise ValueError('该场景无冻结请求')
+    folder=ROOT/'sessions'/uuid.uuid4().hex
+    folder.mkdir(parents=True)
+    opts=dict(scene=s,map_view=v,start=start,user_profile=user,entrance_source='predicted')
+    if src=='file':
+        path=folder/'upload.json'
+        path.write_bytes(payload)
+        opts.update(provider='file',prediction_file=os.path.relpath(path))
+    elif src=='registered' and v=='D1':opts.update(entrance_source='registered')
+    elif src=='history':opts.update(case='historical_box')
+    elif src in ('U5_3_N','roadmid','far') and s=='U5':opts.update(case=src)
+    else:raise ValueError('来源不适用')
+    z=run(opts,folder/'last')
+    direct=run(dict(opts,mode='direct_to_entrance'),folder/'direct') if z['attachment'] else None
+    for r in [z,direct]:
+        if r and src=='file' and (r['external_sha']!=sha(path) or r['decision']['source']!='EXTERNAL_UNVERIFIED'):raise ValueError('上传校验失败')
+    a=z['attachment'];b=direct and direct['attachment']
+    comparable=bool(a and b and z['cache_key']==direct['cache_key'] and z['front']['start']==direct['front']['start']
+        and all(a[k]==b[k] for k in ('input','prediction_id','semantic','actual_end')) and z['metrics'].get('graph_total_m') is not None)
+    def line(hit):
+        return [hit['arcs'][0]['xy'][0]]+[e['xy'][1] for e in hit['arcs']] if hit and hit['arcs'] else []
+    rows=[]
+    for c in z['candidates']:
+        wall=c.get('inference',{}).get('candidate_wall') or c.get('wall')
+        rows.append(dict(raw=c['raw'],metric=c.get('metric'),wall=transform(xy,shape(wall)).__geo_interface__ if wall else None,decoded=c.get('decoded'),status=c['status']))
+    doc=z['original']
+    result=dict(id=folder.name,decision=z['decision'],metrics=z['metrics'],front=z['front'].get('xy',[]),start=P[z['front']['start']],
+        back=line(a),direct=line(b) if comparable else [],direct_m=direct['metrics']['direct_m'] if comparable else None,
+        target=a and a['actual_end'],semantic=a and a['semantic'],rows=rows,sha=z['external_sha'],image_id=doc.get('image_id') if isinstance(doc,dict) else None,
+        provider=z['request']['provider'] if src!='registered' else 'OSM',image_available=bool(image(s)),comparable=comparable)
+    (folder/'response.json').write_text(json.dumps(result,allow_nan=False),encoding='utf8')
+    return result
+class Handler(BaseHTTPRequestHandler):
+    def send(self,body,mime='application/json',code=200):
+        if not isinstance(body,bytes):body=json.dumps(body,allow_nan=False).encode()
+        self.send_response(code)
+        self.send_header('Content-Type',mime)
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Content-Length',str(len(body)))
+        self.end_headers()
+        try:self.wfile.write(body)
+        except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):pass
+    def do_GET(self):
+        path=urlsplit(self.path).path
+        if path=='/map':return self.send(MAP)
+        if path in ('/U4.png','/U5.png'):
+            p=image(path[1:3])
+            if p:return self.send(p.read_bytes(),'image/png')
+        types={'/':'text/html; charset=utf-8','/control.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css','/icon.svg':'image/svg+xml'}
+        if path in types:return self.send((ROOT/'web'/('index.html' if path=='/' else path[1:])).read_bytes(),types[path])
+        self.send_error(404)
+    def do_POST(self):
+        u=urlsplit(self.path)
+        if u.path!='/plan' or self.headers.get('Origin') not in (None,'http://127.0.0.1:'+str(self.server.server_port)):return self.send_error(403)
+        try:
+            n=int(self.headers['Content-Length'])
+            if not 0<=n<=1048576:raise ValueError('文件过大')
+            data=self.rfile.read(n)
+            with LOCK:result=calculate({k:v[0] for k,v in parse_qs(u.query).items()},data)
+            self.send(result)
+        except Exception:
+            traceback.print_exc()
+            self.send(dict(error='请求失败，请检查场景与输入'),code=400)
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--port',type=int,default=8899)
+    ap.add_argument('--quiet',action='store_true')
+    args=ap.parse_args()
+    httpd=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    url='http://127.0.0.1:'+str(httpd.server_port)
+    print(url,flush=True)
+    if not args.quiet:webbrowser.open(url)
+    httpd.serve_forever()
+
