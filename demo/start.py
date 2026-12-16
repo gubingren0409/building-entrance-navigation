@@ -26,7 +26,7 @@ def basemap():
 MAP=basemap()
 def image(s):
     a=index[s]
-    for base in (ROOT/'local',ROOT.parent.parent/'D0_R1_20261215/out'):
+    for base in (ROOT/'local',):
         p=base/a['png_member']
         if p.is_file() and sha(p)==a['png_sha256']:return p
 def calculate(q,payload):

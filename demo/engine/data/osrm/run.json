@@ -1,0 +1,63 @@
+{
+  "plan": "1419bfd2926d9c51dc6c055380922b6bf74b4246eec20aab4341443b1e0e2f7d",
+  "profile": "74e231f81301d89a10e2bd0e67b787147c761b3ee06f665426e21a9b736372f4",
+  "time": "2026-12-16T14:56:38+0800",
+  "stages": [
+    {
+      "cmd": [
+        "osrm-extract.exe",
+        "-p",
+        "E6/profiles/foot.lua",
+        "cache/U.osm",
+        "--threads",
+        "2"
+      ],
+      "exe_sha": "13f03177ccd1cf4b8e6910ed09a099941cae81289da2c0f58df51f59a981e0e5",
+      "version": "v26.11.0\r\n",
+      "exit": 0
+    },
+    {
+      "cmd": [
+        "osrm-partition.exe",
+        "cache/U.osrm",
+        "--threads",
+        "2"
+      ],
+      "exe_sha": "b8e74b54fb946d5b585cc9c1f0feae4f45bb9f0abbeb324cd4b65f3d71f13ffd",
+      "version": "v26.11.0\r\n",
+      "exit": 0
+    },
+    {
+      "cmd": [
+        "osrm-customize.exe",
+        "cache/U.osrm",
+        "--threads",
+        "2"
+      ],
+      "exe_sha": "a682c8f433dbb7ea249dc00c7e0080d496285ec0d7b9c347f75cb9422294e375",
+      "version": "v26.11.0\r\n",
+      "exit": 0
+    },
+    {
+      "cmd": [
+        "osrm-routed.exe",
+        "--algorithm",
+        "mld",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "<port>",
+        "cache/U.osrm",
+        "--threads",
+        "2"
+      ],
+      "exe_sha": "2262b8c3a097918e21d3c99dccb089468fafcae14a955fe2b722690cc0080b63",
+      "version": "v26.11.0\r\n",
+      "exit": 1
+    }
+  ],
+  "stopped": true,
+  "original_xml_sha256": "5dceeb1a4e119431ecc4daddafc437d2d385e0cf9690cb94f892d271ac716c29",
+  "xml": "e8bd5283eb20e44bb750f57c7fb6199feb4d3b2ddd4e6394c9c47c4cd1ec9459",
+  "note": "Archived OSRM run used original_xml_sha256. xml identifies the sanitized release map. No new route was generated."
+}

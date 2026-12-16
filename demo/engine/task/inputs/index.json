@@ -1,0 +1,59 @@
+{
+  "archives": {
+    "BUILDING_ENTRANCE_D0_DATA_SELECTION_REVIEW.zip": "334e45866b1e02c6f5a23e42b0d0d11b9430df363d4b0bf802322a71ee0e00a2",
+    "BUILDING_ENTRANCE_D0_R1_EVIDENCE_REVIEW.zip": "50a5850c8bd9e6435bbdbd389fe42a7ddf288bd710330edeb9cabaa835f8052b",
+    "BUILDING_ENTRANCE_E6_OSRM_HANDOFF_REVIEW.zip": "e27355af4c5eb78d303f7295b4f8440b66fc3aaddd143c830562328923d12c88"
+  },
+  "osm": {
+    "member": "evidence/U_osm.json",
+    "sha256": "5982aa5f490c8e34f4bed2e76f607ced16754665bc63498dd033e248bc0d57d1"
+  },
+  "scenes": {
+    "U4": {
+      "building": "way/29633581",
+      "name": "Houghton Library",
+      "image_id": "U4_A",
+      "crs": "EPSG:26919",
+      "size_wh": [
+        420,
+        280
+      ],
+      "gdal_geo_transform": [
+        325724.1,
+        0.3,
+        0.0,
+        4693426.8,
+        0.0,
+        -0.3
+      ],
+      "rgb_equal": true,
+      "tif_member": "PAIRED_EVIDENCE/U4_A.tif",
+      "png_member": "PAIRED_EVIDENCE/U4_A.png",
+      "tif_sha256": "e153f272c3eaccb06d4bb0de36e3758799abbdc94c7163e3abeedc0f25e824d5",
+      "png_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9"
+    },
+    "U5": {
+      "building": "way/29725638",
+      "name": "Widener Library",
+      "image_id": "U5_A",
+      "crs": "EPSG:26919",
+      "size_wh": [
+        580,
+        469
+      ],
+      "gdal_geo_transform": [
+        325655.39999999997,
+        0.3,
+        0.0,
+        4693490.4,
+        0.0,
+        -0.3
+      ],
+      "rgb_equal": true,
+      "tif_member": "PAIRED_EVIDENCE/U5_A.tif",
+      "png_member": "PAIRED_EVIDENCE/U5_A.png",
+      "tif_sha256": "3af22e6171be78b86e915d19c752fb1588b0d5848590a4684bb91555d1b3569a",
+      "png_sha256": "c8a83d1737d94146b7f1e457390ae05e78644b67b386dde3906e841e9bf88db2"
+    }
+  }
+}

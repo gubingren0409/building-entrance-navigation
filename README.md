@@ -1,27 +1,41 @@
 # 门径 · 建筑入口定位与步行导航
 
-课程内部维护版本。当前为分离资源的代码仓库。单独克隆不能启动。负责人尚未批准对外提供资源，协作者先确认可用时间、接管意愿和资源获取权限。不要使用其他数据冒充冻结输入。
+从建筑附近走到入口外侧。运行本地交互地图，回放 OSRM 步行导航，再用有向步行网络求解到候选门外的剩余路线。出发前可比较同图接续与直达。固定场景、示例、路网和测试随仓库提供。无需另配地图服务、影像、模型、GPU 或历史工程。
 
-## 安装与首次启动
+## Windows 快速启动
 
-使用 Python 3.12，验证平台为 Windows。先从干净克隆根目录运行。PowerShell 激活命令如受限，可直接用 .venv/Scripts/python.exe 替代后续的 python。Linux 使用 source .venv/bin/activate。
+在已有私有仓库访问权限的电脑上使用 Git 和 Python 3.12。PowerShell 执行以下命令。
 
-```text
+```powershell
+git clone https://github.com/gubingren0409/building-entrance-navigation.git
+cd building-entrance-navigation
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r demo/engine/requirements.txt
-python -B restore.py ../local-resources.zip
-python -B restore.py
-python -B -X utf8 demo/start.py --quiet
+.\.venv\Scripts\python.exe -m pip install -r demo\engine\requirements.txt
+.\.venv\Scripts\python.exe demo\start.py
 ```
 
-local-resources.zip 仅由负责人核准后另行提供。校验器仅按 [35 项清单](resources.json) 恢复原路径，拒绝覆盖不匹配文件，另核验原 manifest 的 28 项。缺包时停在此处并提交缺口。支持预下载匹配平台的 wheel 后离线安装。无需模型、影像、在线 OSRM 或历史工程。访问 http://127.0.0.1:8899 ，Ctrl+C 停止。Windows 激活环境后可运行 start.cmd 自动打开浏览器。仅限本机，上传和结果保存在 demo/sessions。冻结程序会尝试读取 demo/local 和仓库父目录 D0_R1_20261215/out 的配套图像，独立部署请选择无此目录的位置。
+以后可双击 start.cmd。默认浏览器打开 http://127.0.0.1:8899 ，停止用 Ctrl+C。端口占用加 --port 8900，无自动浏览器加 --quiet。Linux 可换用 .venv/bin/python 和正斜线。首次安装需要依赖源，日常使用仅需本机。
 
-## 验证与使用
+## 第一次演示
 
-在 demo/engine 运行 `python -B run_all_tests.py ../../baseline_run`，应有 53 案和 214 组断言。每次用新目录，不要加 -O。Windows 原版本另可运行 `python -B run_all_tests.py ../../baseline_run_strict --strict`。跨平台仅测试比较器容许限定字段的浮点差。replay_r1.py 的 158 条复算另需包外 R1 的 frozen_hashes.json 和 formal/batch/cases，当前不随仓库提供。旧 bind、build_contract、地图重建脚本涉及历史输入，启动不调用其重建命令。
+1. 默认 U5 北侧 C1，先观察蓝色原导航终点。点“查找入口，继续步行”，再选“出发前对比”。切换西侧和东侧可重新规划。
+2. D1 使用登记门，C1 人工隐藏入口语义并保留台阶，C2 移除直接通路。切换普通访客或避台阶，观察限制。U4 为地图缺门样本，冻结原导航无路与仅有候选区域是两个独立结论。
+3. 入口来源选择导入外部 JSON，选 [U5 示例](demo/engine/CV_HANDOFF/example_bbox.json)，再换[未检出](demo/engine/CV_HANDOFF/example_empty.json)。核对实际摘要、EXTERNAL_UNVERIFIED 和结果清除。单图文件上限 1 MiB，推荐同原图的 entrance_region 框，详见[输入合同](demo/engine/CV_HANDOFF/README_FOR_CV.md)。
 
-浏览器在 U5 北侧 C1 查找入口再比较直达，核对补走约 102.23 米、直达约 60.88 米。D1 使用登记门，C1 人工隐藏入口标签并保留台阶，C2 移除直接通路。核查访客及避台阶拒绝，U4 原导航无路且仅有候选区域。上传同名有效框、空数组、反序框和有效框，核对来源 EXTERNAL_UNVERIFIED、文件摘要及失败清图。单图不超过 1 MiB。切勿把道路接近点称作到门。所有历史框和模拟控制均为开发样例。
+真实 CV 联调待完成。U4/U5 是开发样本。历史框、位移和接网控制均不计作真实模型成果。仅演示持证、能走台阶、到室外，未核实现场通行或入馆资格。原始俯瞰图不随库提供，获准后仅在 demo/local/PAIRED_EVIDENCE 放置摘要匹配的 PNG。无图时保留矢量模式。上传留在 demo/sessions，请勿提交。
 
-[接管流程](TAKEOVER.md) · [首次 PR 与恢复](RECOVERY.md) · [来源与限制](NOTICE.md) · [文件合同](demo/engine/CV_HANDOFF/README_FOR_CV.md)
+## 校验和接管
 
+```powershell
+.\.venv\Scripts\python.exe -B restore.py
+.\.venv\Scripts\python.exe -B demo\engine\CV_HANDOFF\validate_prediction.py demo\engine\CV_HANDOFF\example_bbox.json
+Set-Location demo\engine
+..\..\.venv\Scripts\python.exe -B run_all_tests.py ../../baseline_run
+Set-Location ..\..
+```
+
+restore.py 只核对随库资源。测试每次使用新目录，预期 53 案 214 组断言。不要用 -O。可另用新目录加 --strict 比较同平台精确值。158 条 R1 历史严格重放依赖包外基准及原始地图摘要，不属于本版本自包含测试。历史构建脚本不参与启动，避免在日常工作树重新生成冻结数据。
+
+[Agent 上手](AGENTS.md) · [交接要求](TAKEOVER.md) · [回退与验收](RECOVERY.md) · [数据与第三方说明](NOTICE.md)
+
+地图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。

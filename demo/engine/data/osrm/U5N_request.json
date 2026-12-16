@@ -1,0 +1,64 @@
+{
+ "path": "/route/v1/foot/-71.116523500,42.374312400;-71.116489319,42.373462901?alternatives=false&geometries=geojson&overview=full&steps=false&annotations=nodes",
+ "case": {
+  "case": "U5N",
+  "title": "Widener Library",
+  "building": 29725638,
+  "start": 314502277,
+  "s_lonlat": [
+   -71.1165235,
+   42.3743124
+  ],
+  "b_lonlat": [
+   -71.11648931862135,
+   42.373462900791985
+  ],
+  "seed": [
+   325742.33960600954,
+   4693512.406747246
+  ]
+ },
+ "raw": "4e5dc326ec63914e152eec5b1c77c4909255ab9e56ef19c0f39665db2ab20da9",
+ "http": 200,
+ "inspection": {
+  "case": "U5N",
+  "expected_path": "/route/v1/foot/-71.116523500,42.374312400;-71.116489319,42.373462901?alternatives=false&geometries=geojson&overview=full&steps=false",
+  "route_index": 0,
+  "s_requested": [
+   -71.1165235,
+   42.3743124
+  ],
+  "b_requested": [
+   -71.11648931862135,
+   42.373462900791985
+  ],
+  "s_waypoint": [
+   -71.116524,
+   42.374312
+  ],
+  "t_waypoint": [
+   -71.116061,
+   42.373386
+  ],
+  "first_geometry": [
+   -71.116524,
+   42.374312
+  ],
+  "last_geometry": [
+   -71.116061,
+   42.373386
+  ],
+  "s_gap_m": 0.0,
+  "t_gap_m": 0.0,
+  "s_requested_to_first_m": 0.06054168169194401,
+  "b_requested_to_last_m": 36.20940637590174,
+  "serialized_geometry_m": 127.90868465034376,
+  "osrm_distance_m": 127.9,
+  "geometry_points": 8,
+  "status": "ENDPOINTS_AGREE",
+  "t_candidate_lonlat": [
+   -71.116061,
+   42.373386
+  ]
+ }
+}

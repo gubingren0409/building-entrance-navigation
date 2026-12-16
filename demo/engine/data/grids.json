@@ -1,0 +1,42 @@
+{
+ "U4": {
+  "gt": [
+   325724.1,
+   0.3,
+   0.0,
+   4693426.8,
+   0.0,
+   -0.3
+  ],
+  "crs": "EPSG:26919",
+  "size": [
+   420,
+   280
+  ],
+  "image": "U4_A",
+  "rgb": "6374bd2ccf1797f5aac49f02f9906447746377896820f842afe978da1a038c6c",
+  "metadata": "<GDALMetadata>\n  <Item name=\"credit\">USDA NAIP 2023 / Esri / Microsoft Planetary Computer</Item>\n  <Item name=\"source\">ma_m_4207148_nw_19_030_20230707_20231116</Item>\n</GDALMetadata>\n",
+  "type": "PixelIsArea",
+  "building": "way/29633581"
+ },
+ "U5": {
+  "gt": [
+   325655.39999999997,
+   0.3,
+   0.0,
+   4693490.4,
+   0.0,
+   -0.3
+  ],
+  "crs": "EPSG:26919",
+  "size": [
+   580,
+   469
+  ],
+  "image": "U5_A",
+  "rgb": "8e96b16785a61942624c17e1e66f05408de8628b74dbecad11326580634d2caf",
+  "metadata": "<GDALMetadata>\n  <Item name=\"credit\">USDA NAIP 2023 / Esri / Microsoft Planetary Computer</Item>\n  <Item name=\"source\">ma_m_4207148_nw_19_030_20230707_20231116</Item>\n</GDALMetadata>\n",
+  "type": "PixelIsArea",
+  "building": "way/29725638"
+ }
+}

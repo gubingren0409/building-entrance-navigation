@@ -1,0 +1,227 @@
+[
+  {
+    "case": "U4_historical",
+    "source": "D0_R1_AI_REPLAY",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "original",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      236,
+      151,
+      275,
+      188
+    ]
+  },
+  {
+    "case": "U4_pixel_control",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "original",
+    "pixel_convention": "index_center",
+    "kind": "point",
+    "values": [
+      17,
+      29
+    ]
+  },
+  {
+    "case": "U5_historical",
+    "source": "D0_R1_AI_REPLAY",
+    "image_id": "U5_A",
+    "building_id": "way/29725638",
+    "image_sha256": "c8a83d1737d94146b7f1e457390ae05e78644b67b386dde3906e841e9bf88db2",
+    "size_wh": [
+      580,
+      469
+    ],
+    "frame": "original",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      249,
+      85,
+      390,
+      155
+    ]
+  },
+  {
+    "case": "U5_pixel_control",
+    "source": "SYNTHETIC",
+    "image_id": "U5_A",
+    "building_id": "way/29725638",
+    "image_sha256": "c8a83d1737d94146b7f1e457390ae05e78644b67b386dde3906e841e9bf88db2",
+    "size_wh": [
+      580,
+      469
+    ],
+    "frame": "original",
+    "pixel_convention": "index_center",
+    "kind": "point",
+    "values": [
+      17,
+      29
+    ]
+  },
+  {
+    "case": "U4_transformed_box",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "model",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      484,
+      322,
+      562,
+      396
+    ],
+    "transform": {
+      "scale_xy": [
+        2,
+        2
+      ],
+      "pad_left_top": [
+        12,
+        20
+      ],
+      "input_wh": [
+        864,
+        600
+      ]
+    }
+  },
+  {
+    "case": "wrong_building",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29725638",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "original",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      236,
+      151,
+      275,
+      188
+    ]
+  },
+  {
+    "case": "no_frame_transform",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "model",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      484,
+      322,
+      562,
+      396
+    ]
+  },
+  {
+    "case": "outside_frame",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "original",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      -1,
+      5,
+      55,
+      180
+    ]
+  },
+  {
+    "case": "unknown",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "original",
+    "pixel_convention": "edge_xy",
+    "kind": "unknown",
+    "values": []
+  },
+  {
+    "case": "U4_crop_normalized",
+    "source": "SYNTHETIC",
+    "image_id": "U4_A",
+    "building_id": "way/29633581",
+    "image_sha256": "26723dc0eb254a77bbe96235a3f821e30c4d553b12ecb19305d8f547b8e52cc9",
+    "size_wh": [
+      420,
+      280
+    ],
+    "frame": "model_normalized",
+    "pixel_convention": "edge_xy",
+    "kind": "bbox_xyxy",
+    "values": [
+      0.36,
+      0.21,
+      0.75,
+      0.58
+    ],
+    "transform": {
+      "crop_xywh": [
+        200,
+        130,
+        100,
+        100
+      ],
+      "scale_xy": [
+        2,
+        2
+      ],
+      "pad_left_top": [
+        0,
+        0
+      ],
+      "input_wh": [
+        200,
+        200
+      ]
+    }
+  }
+]

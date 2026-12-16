@@ -1,5 +1,6 @@
 * text=auto eol=lf
 /demo/** -text
 *.cmd text eol=crlf
+/restore.py text eol=lf
 *.zip -text
 

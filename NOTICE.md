@@ -1,8 +1,15 @@
-# 来源与限制
+# 数据来源与权利边界
 
-课程自研代码沿用 E9 与 E8-B-R1，本次未授予开源许可。仅在负责人批准的范围内使用。第三方依赖按各自许可提供，不打包运行环境。版本见 demo/engine/requirements.txt。
+课程组内部协作项目，未对自研应用代码授予开源许可。第三方组件和数据保留各自的权利与义务。
 
-地图 © OpenStreetMap contributors，来源和署名见 [OSM 版权页](https://www.openstreetmap.org/copyright)，数据库采用 ODbL。底图、裁片、图结构与基于地图的 OSRM 步行响应由本地冻结实验产生，未附 OSRM 引擎。另有上海历史路线回归、开发样例与影像元数据。影像索引来自 D0-R1 的 USDA NAIP / Microsoft Planetary Computer 数据链。影像本体、模型与训练数据不交付。地图及衍生物、样例、索引与响应的共享范围仍需负责人核实，私有仓库不替代授权。
+## 地图及路由
 
-当前系统仅适用于固定开发场景。OSRM 采用冻结回放，后续按请求进行候选推断和局部步行求解。默认持证、能走台阶、仅接近室外。未知连接不等于现场不可达。不得推断实际入馆资格。U4/U5 不能声称独立盲测。接线半径不是预测误差预算，真实视觉精度和泛化仍待验证。
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。OpenStreetMap 数据及本项目基于它整理的派生数据库按 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。库内提供可机器读取的对应数据，保留此声明、来源和许可证链接。展示地图或路线请保留署名。不得给这些数据库附加与 ODbL 冲突的条款。公开使用派生数据库或对应成果前应落实同许可和数据库或变更集提供义务。
 
+2026 年 12 月的项目快照来自 [OSM API 固定范围](https://api.openstreetmap.org/api/0.6/map.json?bbox=-71.119,42.372,-71.115,42.375)。实时 API 会变化。demo/engine 下 data/U_osm.json 和 U.osm 已移除编辑账号、联系信息与无关备注等。XML 供血缘核对，JSON 供矢量地图与空间处理。data/results、masked、plan、请求、模拟控制、上海回归与路线中的 OSM 派生数据遵循上述许可。人工遮蔽和实验路径不代表最新实况。
+
+使用本地 [Project OSRM](https://github.com/Project-OSRM/osrm-backend) 的 foot 配置计算并冻结响应。仅包含请求、结果和裁减后的来源记录，不含 OSRM 二进制或源代码。[引擎许可](https://github.com/Project-OSRM/osrm-backend/blob/master/LICENSE.TXT) 与地图许可分别适用。加工前 XML 摘要保留在 data/osrm/run.json 的 original_xml_sha256。未重新求解前段。
+
+## 影像与模拟
+
+原图参考 USDA NAIP 2023，由 [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip) 取得。本库仅含项目记录的尺寸、标识、网格参数、摘要和开发控制输入，无影像像素。未授予原图分发或训练权限。历史 AI 区域回放、合成扰动与地图反算控制仅供工程验证。独立测试集和参考答案另存。程序不包含视觉训练集、权重或推理框架。

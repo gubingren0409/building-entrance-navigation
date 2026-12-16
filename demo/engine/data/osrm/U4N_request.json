@@ -1,0 +1,26 @@
+{
+ "path": "/route/v1/foot/-71.115875600,42.373984900;-71.115935627,42.373192045?alternatives=false&geometries=geojson&overview=full&steps=false&annotations=nodes",
+ "case": {
+  "case": "U4N",
+  "title": "Houghton Library",
+  "building": 29633581,
+  "start": 314502291,
+  "s_lonlat": [
+   -71.1158756,
+   42.3739849
+  ],
+  "b_lonlat": [
+   -71.11593562702686,
+   42.37319204460383
+  ],
+  "seed": [
+   325787.1798905121,
+   4693481.19466313
+  ]
+ },
+ "raw": "4d43d8cab218c3e38dda76ebefd39f01a1417e71905e1c4b0b7dc4e50bc2cdc2",
+ "http": 400,
+ "inspection": {
+  "status": "NoRoute"
+ }
+}
