@@ -1,5 +1,5 @@
 from routing import *
-from CV_HANDOFF.validate_prediction import validate,index
+from CV_HANDOFF.validate_prediction import validate,index,binding
 from map7 import xyfn,decode,rect
 from infer import infer,facades
 class MockPredictionProvider:
@@ -14,9 +14,13 @@ class FilePredictionProvider:
   return json.loads(payload),'EXTERNAL_UNVERIFIED'
 def spatial(doc,s,view,method,source):
  rows=validate(doc,s,decode)
- grid=get('data/grids.json')[s];info=index[s]
- if grid['gt']!=info['gdal_geo_transform'] or grid['crs']!='EPSG:26919' or grid['size']!=info['size_wh']:raise ValueError('GRID')
- f,_=xyfn(grid['gt']);local=viewdata(s,view);objs=local['objects']
+ grid=get('data/grids.json')[s];info=binding(s,doc['image_id'])
+ ratio=1 if info is index[s] else 2
+ x,dx,b,y,c,dy=grid['gt']
+ if (info['gdal_geo_transform']!=[x,dx/ratio,b,y,c,dy/ratio] or
+     grid['crs']!=info['crs'] or info['crs']!='EPSG:26919' or
+     grid['building']!=info['building'] or [v*ratio for v in grid['size']]!=info['size_wh']):raise ValueError('GRID')
+ f,_=xyfn(info['gdal_geo_transform']);local=viewdata(s,view);objs=local['objects']
  poly=shape(objs[local['building_id']]['geometry'])
  for row in rows:
   p=row['raw'];v=row['decoded']['original'];semantic=p['class_name']

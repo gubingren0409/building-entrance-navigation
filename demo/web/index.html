@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>门径 · 校园步行导航</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/control.js"></script></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>门径 · 校园步行导航</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/control.js"></script><script defer src="/vision.js"></script></head>
 <body><canvas id="map" aria-label="哈佛校园步行地图"></canvas>
 <aside>
 <header><img src="/icon.svg" width="37" alt=""><b>门径</b><span>校园步行导航</span><button id="reset" title="重置" aria-label="重置">↺</button></header>
@@ -8,12 +8,14 @@
 <label><i></i><select id="scene" aria-label="目标建筑"><option value="U5">怀德纳图书馆 · U5</option><option value="U4">霍顿图书馆 · U4</option></select></label>
 </div>
 <div class="row"><select id="view" aria-label="地图场景"><option value="D1">D1 原始地图</option><option value="C1" selected>C1 隐藏门标</option><option value="C2">C2 移除通路</option></select><select id="user" aria-label="通行条件"><option value="permit_stairs">持证 · 可走台阶</option><option value="ordinary_visitor">普通访客</option><option value="step_free">避开台阶</option></select></div>
-<label class="source">入口来源<select id="source" aria-label="入口来源"><option value="registered">OSM 登记入口</option><option value="history" selected>历史模拟框回放</option><option value="U5_3_N">模拟框 · 北移 3 米</option><option value="roadmid">模拟点 · 道路接近</option><option value="far">模拟 · 竞争候选</option><option value="file">导入外部 JSON</option></select></label>
+<label class="source">导航模式<select id="source" aria-label="导航模式"><optgroup label="导航演示"><option value="manual_example" selected>U5 人工示例框</option></optgroup><option value="registered">OSM 登记入口</option><option value="history">历史模拟框回放</option><optgroup label="YOLO11n · 最终版 · 50 张"><option value="live_final">最终版 · 本机推理</option><option value="yolo_final">最终版 · Colab 结果</option></optgroup><option value="manual">人工框选 · 航片</option><optgroup label="YOLO11n · 第二版"><option value="live2">YOLO11n v2 · 本机推理</option><option value="yolo2">YOLO11n v2 · Colab 结果</option></optgroup><optgroup label="YOLO11n · 第一版"><option value="live">YOLO11n v1 · 本机推理</option><option value="yolo">YOLO11n v1 · Colab 结果</option></optgroup><option value="cv">本地 CV · 航片匹配</option><option value="U5_3_N">模拟框 · 北移 3 米</option><option value="roadmid">模拟点 · 道路接近</option><option value="far">模拟 · 竞争候选</option><option value="file">导入外部 JSON</option></select></label>
 <div id="upload" hidden><input id="file" type="file" accept=".json,application/json"><small id="digest"></small></div>
 <p id="hint"></p>
+<div id="cvLinks" hidden><button id="review">人工框选入口</button><button id="report">查看训练结果</button></div>
 </section>
 <section id="journey">
 <nav><button data-phase="0">原导航</button><button data-phase="1">继续步行</button><button data-phase="2">出发前对比</button></nav>
+<div id="origin" hidden></div>
 <div id="out" aria-live="polite"></div>
 <button id="action"></button>
 <footer><button id="photo">查看俯瞰图</button><button id="info">结果详情</button></footer>
@@ -21,6 +23,24 @@
 <div id="tools"><button id="layers" title="图层" aria-label="图层"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8 12 3 22 8 12 13Z M2 12 12 17 22 12 M2 16 12 21 22 16"/></svg></button><div id="switches" hidden></div>
 <button id="fit" title="适配路线" aria-label="适配路线">⌖</button><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
 <div id="legend"></div><div id="credit">© OpenStreetMap contributors · 哈佛校园固定场景</div>
-<dialog><button id="close" aria-label="关闭">×</button><h2></h2><canvas id="image"></canvas><pre></pre></dialog></body></html>
+<dialog><button id="close" aria-label="关闭">×</button><h2></h2><p id="originNote" hidden></p><canvas id="image"></canvas><pre></pre></dialog><dialog id="editor" aria-labelledby="editTitle">
+<button class="dismiss" aria-label="关闭" type="button">×</button>
+<h2 id="editTitle">人工框选入口</h2>
+<p>拖动框住一小段外墙和门前通路，可重新拖动。确认后会切换为人工来源，并检查能否接入步行路网。</p>
+<canvas id="region" aria-label="在航片上拖动框选入口" hidden></canvas>
+<small id="boxStatus" aria-live="polite"></small>
+<div class="editActions"><button id="sample" hidden>载入 U5 人工示例</button><button id="applyBox" disabled>用人工框规划</button></div>
+<small id="editCredit"></small></dialog>
+<dialog id="training" aria-labelledby="reportTitle">
+<button class="dismiss" aria-label="关闭" type="button">×</button>
+<h2 id="reportTitle">YOLO11n · 最终版</h2>
+<p id="trainingInfo"></p><div id="scores"></div>
+<div class="editActions" id="reportTabs"><button id="featured">训练集精选</button><button id="validation">完整验证集</button></div>
+<p id="reportNote"></p>
+<div class="editActions" id="boxModes"><button id="predicted">模型预测</button><button id="annotated">人工标注</button><button id="overlay">叠加对比</button></div>
+<div id="gallery" hidden></div>
+<img id="comparison" hidden alt="验证集四张航片"><p id="caption"></p>
+<small>MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS · 2023</small>
+</dialog></body></html>
 
 

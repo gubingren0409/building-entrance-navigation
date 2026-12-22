@@ -2,27 +2,45 @@
 
 从建筑附近走到入口外侧。运行本地交互地图，回放 OSRM 步行导航，再用有向步行网络求解到候选门外的剩余路线。出发前可比较同图接续与直达。固定场景、示例、路网和测试随仓库提供。无需另配地图服务、影像、模型、GPU 或历史工程。
 
-## Windows 快速启动
+## 快速启动
 
-在已有私有仓库访问权限的电脑上使用 Git 和 Python 3.12。PowerShell 执行以下命令。
+使用有仓库权限的账号和 64 位 Python 3.12。先确认 `python --version` 显示 3.12。下列命令拉取包含最终模型和配套影像的分支。
 
 ```powershell
-git clone https://github.com/gubingren0409/building-entrance-navigation.git
+git clone --branch feature/cv-entrance-demo --single-branch https://github.com/gubingren0409/building-entrance-navigation.git
 cd building-entrance-navigation
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r demo\engine\requirements.txt
-.\.venv\Scripts\python.exe demo\start.py
+python setup_demo.py
+.\start.cmd
 ```
 
-以后可双击 start.cmd。默认浏览器打开 http://127.0.0.1:8899 ，停止用 Ctrl+C。端口占用加 --port 8900，无自动浏览器加 --quiet。Linux 可换用 .venv/bin/python 和正斜线。首次安装需要依赖源，日常使用仅需本机。
+首次安装需要联网。安装脚本校验运行资源，在 `.venv` 安装导航依赖，在 `demo/local/yolo-env` 安装 CPU 推理依赖，并自动核对 U4 和 U5 的推理结果。已安装 uv 时优先使用 uv，否则使用 pip。无需另下模型、航片或训练集。旧版模型和训练环境不在安装范围内。
 
-## 第一次演示
+以后 Windows 双击 `start.cmd` 即可。Linux 和 macOS 使用 `.venv/bin/python -B demo/start.py`。默认打开 http://127.0.0.1:8899 ，停止用 Ctrl+C。端口占用加 `--port 8900`，无需自动打开浏览器加 `--quiet`。
 
-1. 默认 U5 北侧 C1，先观察蓝色原导航终点。点“查找入口，继续步行”，再选“出发前对比”。切换西侧和东侧可重新规划。
+只需导航、训练图展示和 Colab 结果回放时，也可用 Python 3.12 建立 `.venv`，在其中执行 `python -m pip install -r requirements.txt`，然后运行 `python demo/start.py`。这条轻量安装路径不会启用本机 YOLO 推理。
+
+## 课堂演示（约两分钟）
+
+1. 选择 U5 北侧、C1、持证且可走台阶。首屏为人工示例框，未使用 YOLO。原导航来自 OSRM 冻结回放，补走实时求解。点出发前对比，比较同图接续和直接到门外的距离。
+2. 切换到最终版本机推理，等待本机加载权重。缓存预测只读已保存结果。U5、U4 在当前阈值均未检出。U4 原导航无路是另一个独立结果。训练精选只说明模型拟合了部分训练区域。
+3. 返回 U5，点人工框选入口，主动在北侧台阶与外墙交界拖框并确认。也可载入预置示例，该操作仍标为人工示例。查看路线和详情。切回本机推理清除辅助路线，重置恢复人工示例。
+4. 只演示持证、可走台阶、室外接近，未核实入馆。人工辅助成功不能作为自动检测成功。外部 JSON 来源始终未核验。模型不可用时检查安装，执行失败不计作未检出。
+
+## 最终版 YOLO11n 演示
+
+启动或重置会直接进入 U5 **人工示例框**。地图显示入口区域、原导航和补走路线。打开 **结果详情** 查看航片人工示例的来源。接近点和补走路线由导航引擎计算，点击 **对比从起点直达** 可切换路线。
+
+在 **导航模式** 中选择 **最终版 · Colab 结果** 或 **最终版 · 本机推理** 查看真实模型结果。两张导航航片均未检出入口，系统会清空补走路线。点击 **查看训练结果** 查看 3 张训练集精选，切换 **叠加对比** 或 **完整验证集** 核对预测和标注。详见[训练结果、数据安装及复现](cv/final/README.md)。
+
+## 其他演示模式
+
+1. 选择 U5 北侧 C1 和历史模拟框回放，先观察蓝色原导航终点。点“查找入口，继续步行”，再选“出发前对比”。切换西侧和东侧可重新规划。
 2. D1 使用登记门，C1 人工隐藏入口语义并保留台阶，C2 移除直接通路。切换普通访客或避台阶，观察限制。U4 为地图缺门样本，冻结原导航无路与仅有候选区域是两个独立结论。
-3. 入口来源选择导入外部 JSON，选 [U5 示例](demo/engine/CV_HANDOFF/example_bbox.json)，再换[未检出](demo/engine/CV_HANDOFF/example_empty.json)。核对实际摘要、EXTERNAL_UNVERIFIED 和结果清除。单图文件上限 1 MiB，推荐同原图的 entrance_region 框，详见[输入合同](demo/engine/CV_HANDOFF/README_FOR_CV.md)。
+3. 导航模式选择导入外部 JSON，选 [U5 示例](demo/engine/CV_HANDOFF/example_bbox.json)，再换[未检出](demo/engine/CV_HANDOFF/example_empty.json)。核对实际摘要、EXTERNAL_UNVERIFIED 和结果清除。单图文件上限 1 MiB，推荐同原图的 entrance_region 框，详见[输入合同](demo/engine/CV_HANDOFF/README_FOR_CV.md)。
 
-真实 CV 联调待完成。U4/U5 是开发样本。历史框、位移和接网控制均不计作真实模型成果。仅演示持证、能走台阶、到室外，未核实现场通行或入馆资格。原始俯瞰图不随库提供，获准后仅在 demo/local/PAIRED_EVIDENCE 放置摘要匹配的 PNG。无图时保留矢量模式。上传留在 demo/sessions，请勿提交。
+4. 安装本地 CV 数据包后，选择“本地 CV · 航片匹配”即可在新航片上实时推理，点击“查看俯瞰图”核对结果。也可在 Colab 微调 YOLO11n 后导入其预测。详见 [CV 演示、标注和训练](cv/README.md)。
+
+另保留 YOLO11n v1 和 v2 供对照。U4/U5 是开发样本，三个版本在这两处都未找到可接入路网的目标。历史框、位移和接网控制均不计作真实模型成果。仅演示持证、能走台阶、到室外，未核实现场通行或入馆资格。历史原始俯瞰图不随库提供，获准后仅在 demo/local/PAIRED_EVIDENCE 放置摘要匹配的历史 PNG。随库的 MassGIS 导航航片放在 demo/local/massgis。上传留在 demo/sessions，请勿提交。
 
 ## 校验和接管
 
@@ -34,7 +52,7 @@ Set-Location demo\engine
 Set-Location ..\..
 ```
 
-restore.py 只核对随库资源。测试每次使用新目录，预期 53 案 214 组断言。不要用 -O。可另用新目录加 --strict 比较同平台精确值。158 条 R1 历史严格重放依赖包外基准及原始地图摘要，不属于本版本自包含测试。历史构建脚本不参与启动，避免在日常工作树重新生成冻结数据。
+restore.py 核对随库地图和 16 个最终版 CV 文件。测试每次使用新目录，预期 53 案 214 组断言。不要用 -O。可另用新目录加 --strict 比较同平台精确值。158 条 R1 历史严格重放依赖包外基准及原始地图摘要，不属于本版本自包含测试。历史构建脚本不参与启动，避免在日常工作树重新生成冻结数据。
 
 [Agent 上手](AGENTS.md) · [交接要求](TAKEOVER.md) · [回退与验收](RECOVERY.md) · [数据与第三方说明](NOTICE.md)
 

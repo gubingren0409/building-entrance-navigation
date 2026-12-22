@@ -5,6 +5,12 @@ if __package__:from .decoder import decode
 else:from decoder import decode
 root=Path(__file__).parent
 index=json.loads((root/'IMAGE_INDEX.json').read_bytes())
+massgis=json.loads((root/'massgis.json').read_bytes())
+def binding(scene,image_id):
+ for catalog in (index,massgis):
+  if scene in catalog and catalog[scene]['image_id']==image_id:
+   return catalog[scene]
+ raise ValueError('IMAGE_ID')
 validator=Draft202012Validator(json.loads((root/'prediction.schema.json').read_bytes()))
 def require(ok,msg):
  if not ok:raise ValueError(msg)
@@ -12,9 +18,13 @@ def validate(doc,scene=None,decoder=decode):
  json.dumps(doc,allow_nan=False)
  err=next(validator.iter_errors(doc),None)
  if err:raise ValueError('SCHEMA '+err.message[:160])
- s=next((k for k,v in index.items() if v['image_id']==doc['image_id']),None)
+ s=next((k for catalog in (index,massgis) for k,v in catalog.items() if v['image_id']==doc['image_id']),None)
  require(s and (not scene or scene==s),'IMAGE_ID')
- a=index[s]
+ a=binding(s,doc['image_id'])
+ if a is massgis[s]:
+  require(doc.get('image_sha256')==a['png_sha256'] and doc.get('building_id')==a['building'],'MASSGIS_BINDING')
+  require(doc['coordinate_frame']=='original' and doc['pixel_convention']=='edge_xy'
+          and all(p['class_name']=='entrance_region' and p['geometry_type']=='bbox_xyxy' for p in doc['predictions']),'MASSGIS_BOXES_ONLY')
  require([doc['image_width'],doc['image_height']]==a['size_wh'],'SIZE')
  require(doc.get('building_id',a['building'])==a['building'],'BUILDING')
  require(doc.get('image_sha256',a['png_sha256'])==a['png_sha256'],'HASH')

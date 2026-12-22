@@ -96,7 +96,7 @@ function draw(){
  if(r){
   if(phase&&layers.候选区域&&r.rows.some(c=>c.metric)){
    for(let c of r.rows){geom(c.metric,purple,2,'#903ec31a');geom(c.wall,purple,5)}
-   key('预测范围',purple,'dashed')
+   key(active.source==='manual_example'?'入口区域':active.source==='manual'?'人工框选':'预测范围',purple,'dashed')
   }
   if(layers.原导航&&r.front.length){line(r.front,'white',13);line(r.front,blue,9);key('原导航',blue,'solid')}
   if(phase&&layers.补走&&r.back.length){line(r.back,'white',7,[13,9]);line(r.back,orange,5,[13,9]);key('补走',orange,'dashed')}
