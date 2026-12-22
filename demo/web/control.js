@@ -3,6 +3,8 @@ const reasons={ACCESS_DENIED:'当前路线要求持证且能走台阶。其他�
 const tabs=[...document.querySelectorAll('nav button')]
 const fmt=v=>v.toFixed(2)
 function show(n){
+ $('origin').hidden=!r
+ $('origin').textContent=r?.source_label||''
  phase=n
  tabs.forEach((t,i)=>{t.disabled=!r||(i===2&&!r.comparable);t.classList.toggle('on',i===phase)})
  $('action').hidden=!r;$('info').disabled=!r;$('photo').disabled=!r||active.source==='registered'
@@ -17,8 +19,10 @@ function show(n){
  }else if(!r.target){
   title=r.front.length?(d.status==='NO_PREDICTION'?'未检出入口':'无法继续步行'):'原导航无路 · NoRoute'
   desc=(reasons[d.status]||'未生成后续路线。')+' '+d.status
-  if(finalSource(active.source)&&d.status==='NO_PREDICTION')
-   desc='可在航片上人工框选入口，再检查通路。原模型结果保留为空。'
+  if(yoloSources[r.entrance_source]&&d.status==='NO_PREDICTION'){
+   title='未检测到入口，可手动框选'
+   desc=(r.front.length?'仅保留原导航':'原导航无路')+' · NO_PREDICTION'
+  }
   btn='返回原导航'
  }else if(n===1){
   title='<span>至'+target()+'</span>还需走 <strong>'+fmt(m.back_m)+'</strong> 米'
@@ -43,23 +47,27 @@ const finalSource=src=>src==='live_final'||src==='yolo_final'
 async function plan(changed){
  const id=++seq
  r=null;show(0);$('digest').textContent='';$('out').textContent='正在核对地图…'
+ if(changed==='source')manualBox=null
  let u4=$('scene').value==='U4'
  if(changed==='scene'||changed==='reset'){
   manualBox=null
   $('view').value='C1';$('start').value='north';$('user').value='permit_stairs'
-  if(changed==='reset'||!finalSource($('source').value)){
+  if(changed==='reset'||!['file','manual','history',...Object.keys(yoloSources)].includes($('source').value)){
    const scene=$('scene').value
    $('source').value=data.manual_examples[scene]?'manual_example':data.yolo_final_ready.includes(scene)?'yolo_final':'history'
   }
  }
- if(changed==='view'&&!['manual','manual_example','live_final','yolo_final'].includes($('source').value))
+ if(changed==='view'&&['registered','history'].includes($('source').value))
   $('source').value=$('view').value==='D1'?'registered':'history'
- if(['scene','view','source','reset','box'].includes(changed))$('file').value=''
+ if(['scene','source','reset','box'].includes(changed))$('file').value=''
  $('view').disabled=$('start').disabled=u4
  $('view').options[1].text=u4?'外环缺门标':'C1 隐藏门标'
  for(const opt of $('source').options){
   if(opt.value==='manual_example')opt.disabled=!data.manual_examples[$('scene').value]
-  else if(['cv','manual'].includes(opt.value)||yoloSources[opt.value])opt.disabled=!data[opt.value+'_ready']?.includes($('scene').value)
+  else if(['cv','manual'].includes(opt.value)||yoloSources[opt.value]){
+   opt.disabled=!data[opt.value+'_ready']?.includes($('scene').value)
+   if(opt.value==='live_final')opt.textContent=opt.disabled?'本机推理 · 未安装或未就绪':'最终版 · 本机推理'
+  }
   else opt.disabled=opt.value==='registered'?$('view').value!=='D1':u4&&!['file','history'].includes(opt.value)
  }
  active=Object.fromEntries(controls.map(k=>[k,$(k).value]))
@@ -72,7 +80,7 @@ async function plan(changed){
  if(active.source.startsWith('live'))$('out').textContent='正在本机运行 YOLO11n '+version+'，首次加载可能需要几秒…'
  $('upload').hidden=!ext
  $('hint').textContent=u4?'U4 外环实际缺少入口标签，仅支持北侧。':active.view==='C1'?'人工隐藏入口标签，保留台阶线索。':active.view==='C2'?'人工移除直接通路，检验接驳证据。':active.source==='registered'?'使用原图登记门，仅规划到室外。':'原图手动改用预测，不自动选择登记门。'
- if(example)$('hint').textContent=(active.view==='C2'?'已移除直接通路。':'')+'入口定位演示 · 数据来源见结果详情。'
+ if(example&&active.view==='C1')$('hint').textContent='C1 隐藏门标，依据台阶和步道定位。'
  fit()
  if(manual){
   $('hint').textContent+=' 人工标注，不计入模型预测。'
@@ -88,9 +96,10 @@ async function plan(changed){
  try{
   if(ext&&file.size>1048576)throw Error('文件超过 1 MiB')
   const res=await fetch('/plan?'+new URLSearchParams(active),{method:'POST',body:ext?file:manual?JSON.stringify(manualBox):null})
-  if(!res.ok)throw Error('请求失败，请检查输入并重试。')
+  if(!res.ok)throw Error(active.source.startsWith('live')?'本机推理失败，请检查模型环境。':version?'缓存预测读取失败，请检查文件。':'请求失败，请检查输入并重试。')
   const z=await res.json()
   if(id!==seq)return
+  if(z.entrance_source!==active.source||z.scene!==active.scene||z.view!==active.view||z.start_id!==active.start||z.user!==active.user)throw Error('响应与当前选择不一致。')
   r=z
   if(active.source==='cv')$('hint').textContent+=' 航片匹配得到 '+z.rows.length+' 个候选框，未经实地核验。'
   if(version){
@@ -111,8 +120,8 @@ $('info').onclick=()=>{
  note.hidden=false
  note.textContent=active.source==='manual_example'
   ?'数据来源为 U5 航片上的人工示例框，未经现场核实。此模式未使用 YOLO 检测。入口接近点和路线由导航引擎计算。'
-  :'数据来源为'+$('source').selectedOptions[0].text+'。'
- pre.textContent=JSON.stringify({scene:active,source:r.decision.source,provider:r.provider,model:r.model_version,sha256:r.sha,image:r.image_id,status:r.decision.status,front:r.decision.front_status,permission:r.decision.permission,semantic:r.semantic,selected_id:r.selected_id,selected_26919:r.target,predictions:r.rows.map(c=>({...c.raw,status:c.status})),metrics:r.metrics,direct_m:r.direct_m,session:r.id},null,2)
+  :r.source_label
+ pre.textContent=JSON.stringify({scene:active,origin:r.source_label,engine_source:r.decision.source,provider:r.provider,model:r.model_version,sha256:r.sha,image:r.image_id,status:r.decision.status,front:r.decision.front_status,permission:r.decision.permission,semantic:r.semantic,selected_id:r.selected_id,selected_26919:r.target,predictions:r.rows.map(c=>({...c.raw,status:c.status})),metrics:r.metrics,direct_m:r.direct_m,session:r.id},null,2)
  dlg.showModal()
 }
 $('photo').onclick=async()=>{
@@ -141,7 +150,7 @@ $('photo').onclick=async()=>{
   }
  }
  const scores=numbered?z.rows.map(({raw,status},i)=>(i+1)+'  '+(raw.confidence*100).toFixed(1)+'%  '+status):[]
- pre.textContent=[z.image_id,active.source==='manual_example'?'入口定位演示':z.model_version,z.decision.source].filter(Boolean).join(' · ')+(z.rows.length?'\n黄色表示候选，绿色表示选中的输入。\n':'\n未检测到入口。\n')+(z.credit||'仅限内部几何核对。')+'\n'+scores.join('\n')
+ pre.textContent=[z.image_id,z.source_label].filter(Boolean).join(' · ')+(z.rows.length?'\n黄色表示候选，绿色表示选中的输入。\n':'\n未检测到入口。\n')+(z.credit||'仅限内部几何核对。')+'\n'+scores.join('\n')
 }
 show(0)
 fetch('/map').then(res=>res.json()).then(m=>{data=m;plan('reset')}).catch(()=>{$('out').textContent='本地地图加载失败，请重新启动服务。'})

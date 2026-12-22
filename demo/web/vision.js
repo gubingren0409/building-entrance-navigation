@@ -62,7 +62,7 @@ async function openEditor(){
  $('applyBox').onclick=()=>{
   if(!box||corner||a!==data.aerial[active.scene])return
   manualBox={image_id:a.image_id,image_sha256:a.png_sha256,box}
-  $('source').value='manual'
+  $('source').value=box===sample?.box?'manual_example':'manual'
   editor.close()
   plan('box')
  }

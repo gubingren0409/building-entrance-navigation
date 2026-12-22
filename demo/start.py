@@ -65,6 +65,16 @@ def manual_region(scene, item):
     return json.dumps(doc,allow_nan=False).encode()
 
 
+def source_label(src):
+    # Derive provenance from the selected server branch, never from an uploaded document.
+    if src in colab_results.SOURCES:
+        version = colab_results.SOURCES[src]
+        return ('YOLO 实时推理' if src.startswith('live') else 'YOLO 缓存预测') + ' · ' + ('最终版' if version == 'final' else version)
+    return {'manual_example':'人工示例框 · 未使用 YOLO', 'manual':'用户手动框选',
+            'file':'外部 JSON · 未核验', 'registered':'OSM 登记门',
+            'history':'历史模拟框回放', 'cv':'本地航片匹配 · 非 YOLO'}.get(src, '模拟控制输入')
+
+
 def calculate(q,payload):
     s=q['scene'];v=q['view'];src=q['source'];start=q['start'];user=q['user']
     if s not in index or start not in ('north','east','west') or user not in ('permit_stairs','ordinary_visitor','step_free'):raise ValueError('选择无效')
@@ -111,7 +121,7 @@ def calculate(q,payload):
         rows.append(dict(raw=c['raw'],metric=c.get('metric'),wall=transform(xy,shape(wall)).__geo_interface__ if wall else None,decoded=c.get('decoded'),status=c['status']))
     doc=z['original']
     info=z['image_binding']
-    result=dict(id=folder.name,entrance_source=src,decision=z['decision'],metrics=z['metrics'],front=z['front'].get('xy',[]),start=P[z['front']['start']],
+    result=dict(id=folder.name,entrance_source=src,source_label=source_label(src),scene=s,view=v,start_id=start,user=user,decision=z['decision'],metrics=z['metrics'],front=z['front'].get('xy',[]),start=P[z['front']['start']],
         back=line(a),direct=line(b) if comparable else [],direct_m=direct['metrics']['direct_m'] if comparable else None,
         target=a and a['actual_end'],semantic=a and a['semantic'],rows=rows,sha=z['external_sha'],image_id=doc.get('image_id') if isinstance(doc,dict) else None,
         model_version=doc.get('model_version') if isinstance(doc,dict) else None,
