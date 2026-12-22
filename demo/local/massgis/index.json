@@ -1,0 +1,46 @@
+{
+  "U4": {
+    "image_id": "U4_MA23",
+    "building": "way/29633581",
+    "size_wh": [
+      840,
+      560
+    ],
+    "png_sha256": "1ccd52047138d2c50af9cf3e955151d9d524f78ccab1f534d2487007f2f665ec",
+    "png_member": "massgis/U4_MA23.png",
+    "crs": "EPSG:26919",
+    "gdal_geo_transform": [
+      325724.1,
+      0.15,
+      0,
+      4693426.8,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "source": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+    "version": "MassGIS 2023"
+  },
+  "U5": {
+    "image_id": "U5_MA23",
+    "building": "way/29725638",
+    "size_wh": [
+      1160,
+      938
+    ],
+    "png_sha256": "45276a10c5c4ec8dc5bb4c27d54aa07aecce2f80c39d94927a6066bc2e2d99f4",
+    "png_member": "massgis/U5_MA23.png",
+    "crs": "EPSG:26919",
+    "gdal_geo_transform": [
+      325655.39999999997,
+      0.15,
+      0,
+      4693490.4,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "source": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+    "version": "MassGIS 2023"
+  }
+}

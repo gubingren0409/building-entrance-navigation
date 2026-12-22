@@ -2,7 +2,7 @@
 
 ## 最终版 · 50 张航片
 
-[点击查看训练记录、Demo 操作和安装步骤](final/README.md)。最终版的本机推理和 Colab 回放均已接入。下方是早期实验及数据准备记录。
+[点击查看训练记录、Demo 操作和安装步骤](final/README.md)。最终版的本机推理和 Colab 回放均已接入。按[项目首页](../README.md)安装即可运行最终版，无需执行下方早期实验及数据准备步骤。
 
 ## YOLO11n 第一版
 
@@ -53,7 +53,7 @@ uv pip install --python demo/local/yolo-env/Scripts/python.exe "ultralytics==8.4
 
 ## 数据来源和复现
 
-影像来自 [MassGIS 2023 正射航片](https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery)，每像素 15 厘米。署名为 MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS。按 [使用说明](https://www.mass.gov/info-details/massgis-frequently-asked-questions) 保留来源。地图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。仓库不跟踪 demo/local、模型、切片及运行会话。
+影像来自 [MassGIS 2023 正射航片](https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery)，每像素 15 厘米。署名为 MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS。按 [使用说明](https://www.mass.gov/info-details/massgis-frequently-asked-questions) 保留来源。地图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。本分支跟踪最终版演示所需的 16 个运行文件。demo/local 下的其他模型、原始图幅、完整训练集、虚拟环境和运行会话仍然排除在提交之外。
 
 换电脑时先按根目录 README 安装导航环境。已有 `cv-demo.zip` 时解压到仓库根目录即可恢复本地模型和两张图。若从头准备，在根目录 PowerShell 执行以下命令，需 Python 3.12，安装图像处理依赖与导航环境分开。
 

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29633581",
+  "image_id": "U4_MA23",
+  "image_sha256": "1ccd52047138d2c50af9cf3e955151d9d524f78ccab1f534d2487007f2f665ec",
+  "image_width": 840,
+  "image_height": 560,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": []
+}

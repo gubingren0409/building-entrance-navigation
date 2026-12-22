@@ -16,7 +16,7 @@
 
 本机使用最终版 best.pt 逐图推理，输入 960，置信度阈值 0.25，NMS IoU 0.5。按置信度从高到低，每个检测框与尚未匹配的标注中 IoU 最大者配对，最低 IoU 0.5。在 46 张训练图中先筛出全部标注匹配且无多余框的图片，再按匹配数量、平均 IoU 降序选取前三张。这五个框仅展示训练样例的拟合效果。
 
-[样例记录](gallery.json)保存原图摘要、预测坐标、置信度、标注坐标和逐框 IoU。Demo 包已包含三张原图。从源码恢复时，从 entrance-50.zip 内的 train/images 取出清单列出的三张 JPG，原样放入 `demo/local/yolo-final/gallery/`，重启服务。缺图或摘要不一致时只显示完整验证集。
+[样例记录](gallery.json)保存原图摘要、预测坐标、置信度、标注坐标和逐框 IoU。本分支已包含三张原图，位于 `demo/local/yolo-final/gallery/`。缺图或摘要不一致时只显示完整验证集。
 
 ## 训练记录
 
@@ -44,11 +44,12 @@
 
 ## 安装和核对
 
-- 本机已放好权重及影像。移交用 `entrance-final-demo.zip` 包含项目、最终权重、验证图和两幅导航航片，未打包虚拟环境。安装导航依赖后即可使用 Colab 回放与人工规划。
-- 若从源码恢复，解压原始 `entrance-results-final.zip` 到 `demo/local/yolo-final/`，使 `best.pt` 和 `training.json` 直接位于此目录。训练归档中的 `entrance-final-colab.zip` 包含 `navigation.zip`，将其中两幅 PNG 和 index.json 放入 `demo/local/massgis/`。保留影像原始字节。请勿提交本地模型、航片或运行会话。
-- 如需本机推理，按 [CV 环境步骤](../README.md) 建好独立 yolo-env，然后执行下方第一行以比对两幅图，验证成功后重启服务。无需运行 v1、v2。第二行运行接口测试，缺少的可选模型会跳过。
+本分支已包含最终模型、导航航片、验证图、精选样例、导出记录和两处导航预测。完整训练集和断点仅用于训练复现。参考[项目首页](../../README.md)运行 `python setup_demo.py` 即可安装导航与独立 CPU 推理环境。无需复制 ZIP 或运行 Colab。
+
+在根目录按需执行以下命令，分别校验文件、重新比对本机与 Colab 输出、运行接口测试。早期版本和轻量匹配模型没有随库提供，对应测试会跳过。
 
 ```powershell
+.\.venv\Scripts\python.exe -B restore.py
 .\.venv\Scripts\python.exe -B -m cv.colab_results --version final
 .\.venv\Scripts\python.exe -B -m unittest cv.test_cv -v
 ```
