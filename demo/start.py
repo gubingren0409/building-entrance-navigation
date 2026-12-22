@@ -11,6 +11,7 @@ sys.path.insert(1,str(ROOT.parent))
 from main import run,raw,tags,ways,P,Point,Polygon,index,sha,json,shape,transform,xy
 from CV_HANDOFF.validate_prediction import massgis
 from cv import colab_results
+import library
 LOCK=threading.Lock()
 def basemap():
     features=[]
@@ -27,6 +28,7 @@ def basemap():
         return {e['way'] for _,_,e in json.loads(Path('data/results/'+view+'_graph.json').read_bytes())}
     return dict(features=features,trees=trees,index=index,removed=list(roads('C1')-roads('C2')))
 MAP=basemap()
+library.assets['features']=MAP['features']
 def image(a):
     if a:
         p=ROOT/'local'/a['png_member']
@@ -141,6 +143,12 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):pass
     def do_GET(self):
         path=urlsplit(self.path).path
+        if path=='/library':return self.send(library.assets)
+        if path=='/library.png':
+            return self.send((library.DATA/(library.binding['image_id']+'.png')).read_bytes(),'image/png')
+        if path in ('/lamont','/lamont.js','/lamont.css'):
+            f,mime={'/lamont':('lamont.html','text/html'),'/lamont.js':('lamont.js','text/javascript'),'/lamont.css':('lamont.css','text/css')}[path]
+            return self.send((ROOT/'web'/f).read_bytes(),mime+'; charset=utf-8')
         if path=='/map':return self.send(MAP)
         if path in GALLERY_ROUTES:
             try:return self.send(colab_results.gallery_image(GALLERY_ROUTES[path]),'image/jpeg')
@@ -158,11 +166,20 @@ class Handler(BaseHTTPRequestHandler):
         self.send_error(404)
     def do_POST(self):
         u=urlsplit(self.path)
-        if u.path!='/plan' or self.headers.get('Origin') not in (None,'http://127.0.0.1:'+str(self.server.server_port)):return self.send_error(403)
+        if u.path not in ('/plan','/library') or self.headers.get('Origin') not in (None,'http://127.0.0.1:'+str(self.server.server_port)):return self.send_error(403)
         try:
             n=int(self.headers['Content-Length'])
             if not 0<=n<=1048576:raise ValueError('文件过大')
             data=self.rfile.read(n)
+            if u.path=='/library':
+                try:
+                    with LOCK:result=library.plan(json.loads(data))
+                except (ValueError,KeyError,TypeError,IndexError) as exc:
+                    return self.send(dict(error='MODEL_NOT_READY' if str(exc)=='MODEL_NOT_READY' else 'INVALID_INPUT'),code=400)
+                except Exception:
+                    traceback.print_exc()
+                    return self.send(dict(error='PROCESS_FAILED'),code=500)
+                return self.send(result)
             with LOCK:result=calculate({k:v[0] for k,v in parse_qs(u.query).items()},data)
             self.send(result)
         except Exception:
@@ -176,6 +193,5 @@ if __name__=='__main__':
     httpd=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
     url='http://127.0.0.1:'+str(httpd.server_port)
     print(url,flush=True)
-    if not args.quiet:webbrowser.open(url)
+    if not args.quiet:webbrowser.open(url+'/lamont')
     httpd.serve_forever()
-

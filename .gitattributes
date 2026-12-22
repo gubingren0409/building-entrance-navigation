@@ -11,3 +11,5 @@
 /demo/local/**/*.pt binary
 /demo/local/**/*.jpg binary
 /demo/local/**/*.png binary
+
+/demo/lamont/** -text

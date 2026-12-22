@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>门径 · 拉蒙特图书馆</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/lamont.css"><script defer src="/lamont.js"></script>
+<body>
+<main><canvas id="map" aria-label="拉蒙特图书馆步行地图"></canvas>
+<div id="layers"><label><input type="checkbox" id="photo">航片</label><label><input type="checkbox" id="regions" checked>候选框</label>
+<label class="blue"><input type="checkbox" id="old" checked>原导航</label>
+<label class="orange"><input type="checkbox" id="extra" checked>补走</label>
+<label class="green"><input type="checkbox" id="fast" checked>直达</label></div>
+<div id="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="fit">全图</button></div>
+<small>© OpenStreetMap contributors · MassGIS 2023 · OSRM 步行回放</small></main>
+<aside><header><img src="/icon.svg" width="34" alt=""><b>门径</b><button id="reset">恢复演示 ↺</button></header>
+<select aria-label="目标建筑" id="building"><option value="LAMONT">拉蒙特图书馆 · Lamont Library</option><option value="U5">怀德纳图书馆 · U5</option><option value="U4">霍顿图书馆 · U4</option></select>
+<div class="pair"><select id="start" aria-label="起点"><option value="W">西侧起点</option><option value="N">北侧起点</option><option value="E">东侧起点</option></select>
+<select id="dest" aria-label="建筑目的地"><option value="junction">邻近路口</option><option value="centroid">建筑质心</option></select></div>
+<label>入口来源<select id="source"><option value="traditional">仅看原导航</option><option value="live25">实时 YOLO · 默认 0.25</option><option value="live10">实时 YOLO · 探索 0.10</option><option value="replay" selected>真实预测回放 · 探索 0.10</option><option value="manual">用户手动框选</option><option value="file">外部 JSON · 未核验</option></select></label>
+<input id="file" type="file" accept=".json" hidden>
+<div class="pair"><select aria-label="通行条件" id="user"><option value="permit_stairs">持证 · 可走台阶</option><option value="visitor">普通访客</option><option value="step_free">避免台阶</option></select>
+<select id="method" aria-label="定位方式"><option value="M1">M1 道路方向</option><option value="A1">A1 垂直投影</option></select></div>
+<button id="go">重新规划</button>
+<div id="message" role="status"></div>
+<section id="dist"></section>
+<label>入口对照<select id="reference"><option value="">遮蔽登记门 · C1</option><option value="A">完整地图 · 只允许 A</option><option value="AB">完整地图 · 假设 A、B 均可用</option></select></label>
+<div id="comparison"></div>
+<p>仅导航到建筑外侧。持证条件来自地图，现场通行未核实。</p>
+</aside></body></html>

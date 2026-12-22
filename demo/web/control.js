@@ -45,6 +45,7 @@ const yoloSources={live:'v1',yolo:'v1',live2:'v2',yolo2:'v2',live_final:'最终�
 let manualBox=null
 const finalSource=src=>src==='live_final'||src==='yolo_final'
 async function plan(changed){
+ if($('scene').value==='LAMONT'){++seq;r=null;location.assign('/lamont');return}
  const id=++seq
  r=null;show(0);$('digest').textContent='';$('out').textContent='正在核对地图…'
  if(changed==='source')manualBox=null
@@ -153,5 +154,4 @@ $('photo').onclick=async()=>{
  pre.textContent=[z.image_id,z.source_label].filter(Boolean).join(' · ')+(z.rows.length?'\n黄色表示候选，绿色表示选中的输入。\n':'\n未检测到入口。\n')+(z.credit||'仅限内部几何核对。')+'\n'+scores.join('\n')
 }
 show(0)
-fetch('/map').then(res=>res.json()).then(m=>{data=m;plan('reset')}).catch(()=>{$('out').textContent='本地地图加载失败，请重新启动服务。'})
-
+fetch('/map').then(res=>res.json()).then(m=>{data=m;if(location.hash==='#U4')$('scene').value='U4';plan('reset')}).catch(()=>{$('out').textContent='本地地图加载失败，请重新启动服务。'})

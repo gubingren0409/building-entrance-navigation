@@ -75,16 +75,21 @@ def predict(weights, folder, index, output, conf=0.25, imgsz=640):
 
 
 if __name__ == "__main__":
-    import argparse
+    import argparse, sys
     parser = argparse.ArgumentParser()
     parser.add_argument("weights", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--conf", type=float, default=0.25)
-    parser.add_argument("--scene", choices=("U4", "U5"))
+    parser.add_argument("--scene", choices=("U4", "U5", "LAMONT"))
     parser.add_argument("--imgsz", type=int, default=640)
     args = parser.parse_args()
     demo = Path(__file__).resolve().parents[1] / "demo"
     index = json.loads((demo / "engine/CV_HANDOFF/massgis.json").read_bytes())
+    if args.scene == 'LAMONT':
+        root = demo / 'lamont'
+        info = json.loads((root / 'binding.json').read_bytes())
+        predict(args.weights, root, {'LAMONT': info}, args.output, args.conf, args.imgsz)
+        sys.exit(0)
     if args.scene:
         index = {args.scene: index[args.scene]}
     predict(args.weights, demo / "local/massgis", index, args.output, args.conf, args.imgsz)
