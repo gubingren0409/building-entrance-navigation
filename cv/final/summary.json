@@ -1,0 +1,41 @@
+{
+  "base": "yolo11n.pt",
+  "best_sha256": "e8792464f7a4d59c7a2bb468e4b09c36824c2d4dac96e9221415fc28989d5560",
+  "dataset_sha256": "bb6a7abf3a3e987f299587250ae1a33c5077c4c57caa76c524dffcf12c828533",
+  "checkpoint_sha256": "2b4eab053cc4df53709241d0a4ad747dcfa494677ff363be1e6a148272089929",
+  "counts": {
+    "train": {
+      "images": 46,
+      "background": 0,
+      "boxes": 162
+    },
+    "val": {
+      "images": 4,
+      "background": 0,
+      "boxes": 7
+    }
+  },
+  "ultralytics": "8.4.251",
+  "torch": "2.14.1+cu130",
+  "finished_epochs": 60,
+  "resume_epoch": 6,
+  "best_epoch": 20,
+  "metrics": {
+    "precision": 0.79357,
+    "recall": 0.28571,
+    "mAP50": 0.45241,
+    "mAP50-95": 0.15828
+  },
+  "artifacts": {
+    "best.pt": "e8792464f7a4d59c7a2bb468e4b09c36824c2d4dac96e9221415fc28989d5560",
+    "training.json": "8bfa7c381ef9ff43af902076f086e622f225f1246bf55ee69ee0d02dea0643e3",
+    "results.csv": "b678b77164bc174e8e3fb6468cebeae0f1bc0c636c31880e715698bf641708b4",
+    "args.yaml": "4c3e56a8a0a4b94415c65b1fcbcba5e4691c0f498270a25074206f4a79d34789",
+    "U5.json": "82723e0571b1d62780d562974e56bbfa765948d2deb70e317e62354a94e788eb",
+    "U4.raw.json": "edfc58c148c98faaaaf7db9990412fd9d39211bafb6ac06499bbd156394c715e",
+    "U4.json": "fc2fbb0125128875645aadb3fca8f16fb0a96a1ff14c03147848a92372a6edfc",
+    "U5.raw.json": "8a5f3a3d3edcb3bb8511552d6019eff13c6e0e179a28a37e9d010976fa91932c",
+    "val_batch0_labels.jpg": "7c70297e27d84c25305ae404b12011af9d0df44a5f8b58f0b2ee97a83a7d6f30",
+    "val_batch0_pred.jpg": "a45310e3030dee13d72c1c3eacbdbd18fed4f60ca6ae938ee31b20cfa8207e82"
+  }
+}

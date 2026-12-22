@@ -12,4 +12,6 @@
 
 ## 影像与模拟
 
-原图参考 USDA NAIP 2023，由 [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip) 取得。本库仅含项目记录的尺寸、标识、网格参数、摘要和开发控制输入，无影像像素。未授予原图分发或训练权限。历史 AI 区域回放、合成扰动与地图反算控制仅供工程验证。独立测试集和参考答案另存。程序不包含视觉训练集、权重或推理框架。
+历史原图参考 USDA NAIP 2023，由 [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip) 取得。本库仅含其尺寸、标识、网格参数、摘要和开发控制输入，无历史影像像素。未授予历史原图分发或训练权限。历史 AI 区域回放、合成扰动与地图反算控制仅供工程验证。独立测试集和参考答案另存。
+
+新增 CV 使用 [MassGIS 2023 公开航片](https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery)。署名 MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS。图像、训练输出和模型保存在本地。Colab 训练使用 [Ultralytics](https://www.ultralytics.com/license) 及其预训练权重，使用和分发时遵循相应许可。

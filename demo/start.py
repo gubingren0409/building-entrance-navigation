@@ -7,7 +7,10 @@ ROOT=Path(__file__).resolve().parent
 os.environ['PROJ_NETWORK']='OFF'
 os.chdir(ROOT/'engine')
 sys.path.insert(0,str(Path.cwd()))
+sys.path.insert(1,str(ROOT.parent))
 from main import run,raw,tags,ways,P,Point,Polygon,index,sha,json,shape,transform,xy
+from CV_HANDOFF.validate_prediction import massgis
+from cv import colab_results
 LOCK=threading.Lock()
 def basemap():
     features=[]
@@ -24,11 +27,44 @@ def basemap():
         return {e['way'] for _,_,e in json.loads(Path('data/results/'+view+'_graph.json').read_bytes())}
     return dict(features=features,trees=trees,index=index,removed=list(roads('C1')-roads('C2')))
 MAP=basemap()
-def image(s):
-    a=index[s]
-    for base in (ROOT/'local',):
-        p=base/a['png_member']
+def image(a):
+    if a:
+        p=ROOT/'local'/a['png_member']
         if p.is_file() and sha(p)==a['png_sha256']:return p
+
+MAP['manual_ready'] = [s for s,a in massgis.items() if image(a)]
+MAP['aerial'] = {s:massgis[s] for s in MAP['manual_ready']}
+# Human-reviewed demonstration input, tied to the exact original MassGIS image.
+U5_EXAMPLE = dict(image_id='U5_MA23',
+    image_sha256='45276a10c5c4ec8dc5bb4c27d54aa07aecce2f80c39d94927a6066bc2e2d99f4',
+    box=[545,135,756,310])
+MAP['manual_examples'] = {}
+if ('U5' in MAP['manual_ready'] and massgis['U5']['image_id']==U5_EXAMPLE['image_id']
+        and massgis['U5']['png_sha256']==U5_EXAMPLE['image_sha256']):
+    MAP['manual_examples']['U5'] = U5_EXAMPLE
+MAP['final_report'] = colab_results.FINAL
+MAP['gallery'] = colab_results.gallery_samples()
+GALLERY_ROUTES = {f'/training/{i}.jpg':item for i,item in enumerate(MAP['gallery'])}
+MAP['cv_ready'] = [s for s,a in massgis.items() if image(a) and (ROOT/'local/baseline/model.json').is_file()]
+for source,version in colab_results.SOURCES.items():
+    MAP[source+'_ready'] = [s for s,a in massgis.items() if image(a) and
+        (colab_results.live_ready(version) if source.startswith('live') else colab_results.available(s,a,version))]
+def manual_region(scene, item):
+    from cv.predict import document
+    a = massgis[scene]
+    if not image(a) or item.get('image_id') != a['image_id'] or item.get('image_sha256') != a['png_sha256']:
+        raise ValueError('人工框与当前航片不匹配')
+    box = item['box']
+    w,h = a['size_wh']
+    if (not isinstance(box,list) or len(box)!=4 or any(type(x) not in (int,float) for x in box)
+            or not (0 <= box[0] < box[2] <= w and 0 <= box[1] < box[3] <= h)):
+        raise ValueError('框选范围无效')
+    doc = document(a, 'manual-region', [])
+    doc.update(source='MANUAL', predictions=[dict(prediction_id='manual-1', class_name='entrance_region',
+               geometry_type='bbox_xyxy', values=box, confidence=None)])
+    return json.dumps(doc,allow_nan=False).encode()
+
+
 def calculate(q,payload):
     s=q['scene'];v=q['view'];src=q['source'];start=q['start'];user=q['user']
     if s not in index or start not in ('north','east','west') or user not in ('permit_stairs','ordinary_visitor','step_free'):raise ValueError('选择无效')
@@ -36,7 +72,23 @@ def calculate(q,payload):
     folder=ROOT/'sessions'/uuid.uuid4().hex
     folder.mkdir(parents=True)
     opts=dict(scene=s,map_view=v,start=start,user_profile=user,entrance_source='predicted')
-    if src=='file':
+    version=colab_results.SOURCES.get(src)
+    external=src in ('file','cv','manual','manual_example') or version is not None
+    if external:
+        if version:
+            if not image(massgis[s]):raise ValueError('航片不匹配')
+            if src.startswith('live'):
+                if not colab_results.live_ready(version):raise ValueError('请先验证本机模型')
+                payload=colab_results.infer(s,massgis[s],folder,version)
+            else:
+                payload=colab_results.saved(s,massgis[s],version)
+        if src=='manual':payload=manual_region(s,json.loads(payload))
+        if src=='manual_example':
+            if s not in MAP['manual_examples']:raise ValueError('该场景没有匹配的人工示例')
+            payload=manual_region(s,MAP['manual_examples'][s])
+        if src=='cv':
+            from cv.baseline import infer_scene
+            payload=json.dumps(infer_scene(massgis[s]),allow_nan=False).encode()
         path=folder/'upload.json'
         path.write_bytes(payload)
         opts.update(provider='file',prediction_file=os.path.relpath(path))
@@ -47,7 +99,7 @@ def calculate(q,payload):
     z=run(opts,folder/'last')
     direct=run(dict(opts,mode='direct_to_entrance'),folder/'direct') if z['attachment'] else None
     for r in [z,direct]:
-        if r and src=='file' and (r['external_sha']!=sha(path) or r['decision']['source']!='EXTERNAL_UNVERIFIED'):raise ValueError('上传校验失败')
+        if r and external and (r['external_sha']!=sha(path) or r['decision']['source']!='EXTERNAL_UNVERIFIED'):raise ValueError('上传校验失败')
     a=z['attachment'];b=direct and direct['attachment']
     comparable=bool(a and b and z['cache_key']==direct['cache_key'] and z['front']['start']==direct['front']['start']
         and all(a[k]==b[k] for k in ('input','prediction_id','semantic','actual_end')) and z['metrics'].get('graph_total_m') is not None)
@@ -58,10 +110,13 @@ def calculate(q,payload):
         wall=c.get('inference',{}).get('candidate_wall') or c.get('wall')
         rows.append(dict(raw=c['raw'],metric=c.get('metric'),wall=transform(xy,shape(wall)).__geo_interface__ if wall else None,decoded=c.get('decoded'),status=c['status']))
     doc=z['original']
-    result=dict(id=folder.name,decision=z['decision'],metrics=z['metrics'],front=z['front'].get('xy',[]),start=P[z['front']['start']],
+    info=z['image_binding']
+    result=dict(id=folder.name,entrance_source=src,decision=z['decision'],metrics=z['metrics'],front=z['front'].get('xy',[]),start=P[z['front']['start']],
         back=line(a),direct=line(b) if comparable else [],direct_m=direct['metrics']['direct_m'] if comparable else None,
         target=a and a['actual_end'],semantic=a and a['semantic'],rows=rows,sha=z['external_sha'],image_id=doc.get('image_id') if isinstance(doc,dict) else None,
-        provider=z['request']['provider'] if src!='registered' else 'OSM',image_available=bool(image(s)),comparable=comparable)
+        model_version=doc.get('model_version') if isinstance(doc,dict) else None,
+        selected_id=a and a['prediction_id'],credit=info and info.get('credit'),
+        provider=z['request']['provider'] if src!='registered' else 'OSM',image_available=bool(image(info)),comparable=comparable)
     (folder/'response.json').write_text(json.dumps(result,allow_nan=False),encoding='utf8')
     return result
 class Handler(BaseHTTPRequestHandler):
@@ -77,10 +132,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=urlsplit(self.path).path
         if path=='/map':return self.send(MAP)
-        if path in ('/U4.png','/U5.png'):
-            p=image(path[1:3])
-            if p:return self.send(p.read_bytes(),'image/png')
-        types={'/':'text/html; charset=utf-8','/control.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css','/icon.svg':'image/svg+xml'}
+        if path in GALLERY_ROUTES:
+            try:return self.send(colab_results.gallery_image(GALLERY_ROUTES[path]),'image/jpeg')
+            except (OSError,ValueError):return self.send_error(404)
+        if path in ('/val_batch0_labels.jpg','/val_batch0_pred.jpg'):
+            try:return self.send(colab_results.final_artifact(path[1:]),'image/jpeg')
+            except (OSError,ValueError):return self.send_error(404)
+        for s in index:
+            for name,info in [(s,index[s]),(index[s]['image_id'],index[s]),(massgis[s]['image_id'],massgis[s])]:
+                if path=='/'+name+'.png':
+                    p=image(info)
+                    if p:return self.send(p.read_bytes(),'image/png')
+        types={'/':'text/html; charset=utf-8','/control.js':'text/javascript','/vision.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css','/icon.svg':'image/svg+xml'}
         if path in types:return self.send((ROOT/'web'/('index.html' if path=='/' else path[1:])).read_bytes(),types[path])
         self.send_error(404)
     def do_POST(self):

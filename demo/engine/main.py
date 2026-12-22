@@ -94,7 +94,8 @@ def run(params,out=None):
  status=decide()
  stats=metrics(front,selected,mode)
  decision=dict(status=status,detail=error,branch=branch,source=source,profile=user,building_access=tags(ways[int(index[scene]['building'][4:])]).get('access'),registered=doors,formal_navigation=False,selected=selected and selected['input'],permission='controlled permit only' if user=='permit_stairs' else 'not established',front_status=front['status'])
- result=dict(request=r,decision=decision,metrics=stats,front=front,original=doc,candidates=rows,attachment=selected,external_sha=raw_hash,simulation=None if source=='EXTERNAL_UNVERIFIED' else source!='OSM_REFERENCE',cache_key=key,crs='EPSG:26919',image_binding=index[scene],real_cv_verified=False)
+ info=None if status=='INVALID_INPUT' else binding(scene,doc['image_id']) if doc else index[scene]
+ result=dict(request=r,decision=decision,metrics=stats,front=front,original=doc,candidates=rows,attachment=selected,external_sha=raw_hash,simulation=None if source=='EXTERNAL_UNVERIFIED' else source!='OSM_REFERENCE',cache_key=key,crs='EPSG:26919',image_binding=info,real_cv_verified=False)
  if out:write_run(Path(out),result)
  return result
 def write_run(out,z):

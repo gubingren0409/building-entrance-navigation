@@ -16,13 +16,21 @@ python -m venv .venv
 
 以后可双击 start.cmd。默认浏览器打开 http://127.0.0.1:8899 ，停止用 Ctrl+C。端口占用加 --port 8900，无自动浏览器加 --quiet。Linux 可换用 .venv/bin/python 和正斜线。首次安装需要依赖源，日常使用仅需本机。
 
-## 第一次演示
+## 最终版 YOLO11n 演示
 
-1. 默认 U5 北侧 C1，先观察蓝色原导航终点。点“查找入口，继续步行”，再选“出发前对比”。切换西侧和东侧可重新规划。
+安装演示包后，启动或重置会直接进入 U5 **入口定位**。地图显示入口区域、原导航和补走路线。打开 **结果详情** 查看航片人工示例的来源。接近点和补走路线由导航引擎计算，点击 **对比从起点直达** 可切换路线。
+
+在 **导航模式** 中选择 **最终版 · Colab 结果** 或 **最终版 · 本机推理** 查看真实模型结果。两张导航航片均未检出入口，系统会清空补走路线。点击 **查看训练结果** 查看 3 张训练集精选，切换 **叠加对比** 或 **完整验证集** 核对预测和标注。详见[训练结果、数据安装及复现](cv/final/README.md)。
+
+## 其他演示模式
+
+1. 选择 U5 北侧 C1 和历史模拟框回放，先观察蓝色原导航终点。点“查找入口，继续步行”，再选“出发前对比”。切换西侧和东侧可重新规划。
 2. D1 使用登记门，C1 人工隐藏入口语义并保留台阶，C2 移除直接通路。切换普通访客或避台阶，观察限制。U4 为地图缺门样本，冻结原导航无路与仅有候选区域是两个独立结论。
-3. 入口来源选择导入外部 JSON，选 [U5 示例](demo/engine/CV_HANDOFF/example_bbox.json)，再换[未检出](demo/engine/CV_HANDOFF/example_empty.json)。核对实际摘要、EXTERNAL_UNVERIFIED 和结果清除。单图文件上限 1 MiB，推荐同原图的 entrance_region 框，详见[输入合同](demo/engine/CV_HANDOFF/README_FOR_CV.md)。
+3. 导航模式选择导入外部 JSON，选 [U5 示例](demo/engine/CV_HANDOFF/example_bbox.json)，再换[未检出](demo/engine/CV_HANDOFF/example_empty.json)。核对实际摘要、EXTERNAL_UNVERIFIED 和结果清除。单图文件上限 1 MiB，推荐同原图的 entrance_region 框，详见[输入合同](demo/engine/CV_HANDOFF/README_FOR_CV.md)。
 
-真实 CV 联调待完成。U4/U5 是开发样本。历史框、位移和接网控制均不计作真实模型成果。仅演示持证、能走台阶、到室外，未核实现场通行或入馆资格。原始俯瞰图不随库提供，获准后仅在 demo/local/PAIRED_EVIDENCE 放置摘要匹配的 PNG。无图时保留矢量模式。上传留在 demo/sessions，请勿提交。
+4. 安装本地 CV 数据包后，选择“本地 CV · 航片匹配”即可在新航片上实时推理，点击“查看俯瞰图”核对结果。也可在 Colab 微调 YOLO11n 后导入其预测。详见 [CV 演示、标注和训练](cv/README.md)。
+
+另保留 YOLO11n v1 和 v2 供对照。U4/U5 是开发样本，三个版本在这两处都未找到可接入路网的目标。历史框、位移和接网控制均不计作真实模型成果。仅演示持证、能走台阶、到室外，未核实现场通行或入馆资格。原始俯瞰图不随库提供，获准后仅在 demo/local/PAIRED_EVIDENCE 放置摘要匹配的历史 PNG。MassGIS 新影像单独放在 demo/local/massgis。无图时保留矢量模式。上传留在 demo/sessions，请勿提交。
 
 ## 校验和接管
 

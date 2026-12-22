@@ -3,4 +3,5 @@
 *.cmd text eol=crlf
 /restore.py text eol=lf
 *.zip -text
-
+# Preserve the exact Colab export recorded in cv/final/summary.json.
+/cv/final/results.csv -text whitespace=cr-at-eol
