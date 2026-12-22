@@ -7,7 +7,7 @@
 使用有仓库权限的账号和 64 位 Python 3.12。先确认 `python --version` 显示 3.12。下列命令拉取包含最终模型和配套影像的分支。
 
 ```powershell
-git clone --branch feature/cv-entrance-demo --single-branch https://github.com/gubingren0409/building-entrance-navigation.git
+git clone https://github.com/gubingren0409/building-entrance-navigation.git
 cd building-entrance-navigation
 python setup_demo.py
 .\start.cmd
@@ -15,11 +15,17 @@ python setup_demo.py
 
 首次安装需要联网。安装脚本校验运行资源，在 `.venv` 安装导航依赖，在 `demo/local/yolo-env` 安装 CPU 推理依赖，并自动核对 U4 和 U5 的推理结果。已安装 uv 时优先使用 uv，否则使用 pip。无需另下模型、航片或训练集。旧版模型和训练环境不在安装范围内。
 
-以后 Windows 双击 `start.cmd` 即可。Linux 和 macOS 使用 `.venv/bin/python -B demo/start.py`。默认打开 http://127.0.0.1:8899 ，停止用 Ctrl+C。端口占用加 `--port 8900`，无需自动打开浏览器加 `--quiet`。
+以后 Windows 双击 `start.cmd` 即可。Linux 和 macOS 使用 `.venv/bin/python -B demo/start.py`。默认打开 http://127.0.0.1:8899/lamont ，停止用 Ctrl+C。端口占用加 `--port 8900`，无需自动打开浏览器加 `--quiet`。
 
 只需导航、训练图展示和 Colab 结果回放时，也可用 Python 3.12 建立 `.venv`，在其中执行 `python -m pip install -r requirements.txt`，然后运行 `python demo/start.py`。这条轻量安装路径不会启用本机 YOLO 推理。
 
-## 课堂演示（约两分钟）
+## 课堂演示
+
+从拉蒙特图书馆西侧出发。首屏明确使用真实预测回放。选择仅看原导航，再选实时 YOLO 默认 0.25（未检出）和探索 0.10（两框）。切换航片查看框，关闭航片比较橙色补走和绿色直达。回放模式无需模型等待，所有后段路线均重新求解。入口对照可假设 A、B 均可用，比较不同起点的有向距离。建筑要求持证，未确认现场通行。
+
+影像检测框经仿射转换，结合建筑外墙、道路方向与障碍推断候选，再在本地有向图求解。OSRM 原导航来自离线响应。切换质心会保留接驳冲突。单次低阈值正例不能代表独立测试效果。实时推理未就绪时检查 Python 版本并重跑安装脚本，演示可选择回放。详见[操作稿](DEMO_GUIDE.md)及[实验摘要](EXPERIMENT_SUMMARY.md)。
+
+### 切换至怀德纳和霍顿
 
 1. 选择 U5 北侧、C1、持证且可走台阶。首屏为人工示例框，未使用 YOLO。原导航来自 OSRM 冻结回放，补走实时求解。点出发前对比，比较同图接续和直接到门外的距离。
 2. 切换到最终版本机推理，等待本机加载权重。缓存预测只读已保存结果。U5、U4 在当前阈值均未检出。U4 原导航无路是另一个独立结果。训练精选只说明模型拟合了部分训练区域。
@@ -28,7 +34,7 @@ python setup_demo.py
 
 ## 最终版 YOLO11n 演示
 
-启动或重置会直接进入 U5 **人工示例框**。地图显示入口区域、原导航和补走路线。打开 **结果详情** 查看航片人工示例的来源。接近点和补走路线由导航引擎计算，点击 **对比从起点直达** 可切换路线。
+在 U5 页面重置会进入 U5 **人工示例框**。地图显示入口区域、原导航和补走路线。打开 **结果详情** 查看航片人工示例的来源。接近点和补走路线由导航引擎计算，点击 **对比从起点直达** 可切换路线。
 
 在 **导航模式** 中选择 **最终版 · Colab 结果** 或 **最终版 · 本机推理** 查看真实模型结果。两张导航航片均未检出入口，系统会清空补走路线。点击 **查看训练结果** 查看 3 张训练集精选，切换 **叠加对比** 或 **完整验证集** 核对预测和标注。详见[训练结果、数据安装及复现](cv/final/README.md)。
 

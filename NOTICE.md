@@ -15,3 +15,5 @@
 历史原图参考 USDA NAIP 2023，由 [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/naip) 取得。本库仅含其尺寸、标识、网格参数、摘要和开发控制输入，无历史影像像素。未授予历史原图分发或训练权限。历史 AI 区域回放、合成扰动与地图反算控制仅供工程验证。独立测试集和参考答案另存。
 
 新增 CV 使用 [MassGIS 2023 公开航片](https://www.mass.gov/info-details/massgis-data-2023-aerial-imagery)。署名 MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS。本分支随附两张导航航片、三张训练样例、两张验证拼图和最终版 YOLO11n 的运行文件，供课程组内部演示。完整数据集、早期模型和运行会话未纳入。Colab 训练使用 [Ultralytics](https://www.ultralytics.com/license) 及其预训练权重。随附 best.pt 的元数据标注 AGPL-3.0。保留来源与许可说明，使用和分发时遵循相应许可。
+
+Lamont Library 航片取自 MassGIS 2023, Bureau of Geographic Information, Commonwealth of Massachusetts EOTSS，图幅 19TCG255920，窗口 (1675,628,960,960)。地图与路网 © OpenStreetMap contributors，ODbL 1.0，OSRM foot 本地计算。仅限课程内部演示，建筑通行条件以现场为准。
