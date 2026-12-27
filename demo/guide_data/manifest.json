@@ -1,0 +1,55 @@
+{
+  "source": "Harvard University Campus Map / Harvard University Planning and Design",
+  "scope": "Internal conformance verification. These focused response bytes are outside the feature worktree. Publicly queryable, with no open redistribution license verified.",
+  "crs": "EPSG:4326, ArcGIS x = longitude and y = latitude",
+  "records": [
+    {
+      "file": "entrances.json",
+      "request_url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/POI_Layer_View/FeatureServer/2/query?f=json&objectIds=1146,1735,1736&outFields=objectid,point_of_interest_id,facility_id,name,category_subtype,use_type,source_path,globalid,image_url&outSR=4326&returnGeometry=true",
+      "retrieved_utc": "2026-12-25T16:27:11.4580098Z",
+      "sha256": "eb87030eacd8de8d8d4cf1c110cd7f5d97ec4b140422eedb35409f9db89c45de",
+      "bytes": 2488,
+      "feature_count": 3
+    },
+    {
+      "file": "functionally_accessible_pathways.json",
+      "request_url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/OtherLayers/FeatureServer/3/query?f=json&objectIds=36745,36746,36747,36905,36922,37208,37209,37269,37432,41199,41200,41201&outFields=objectid,accessible,access_wheelchair,length_3d,pathway_type,travel_direction,update_date&outSR=4326&returnGeometry=true",
+      "retrieved_utc": "2026-12-25T16:30:16.9598828Z",
+      "sha256": "4bd013a7fc20fb27b6b9eaeac0c34da3784f602d0e5a385b48b47ba6ff3d6059",
+      "bytes": 5405,
+      "feature_count": 12
+    },
+    {
+      "file": "quincy_yard_gates.json",
+      "request_url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/POI_Layer_View/FeatureServer/5/query?f=json&objectIds=134,158&outFields=objectid,point_of_interest_id,name,category_subtype,source_path,globalid&outSR=4326&returnGeometry=true",
+      "retrieved_utc": "2026-12-25T16:27:15.019153Z",
+      "sha256": "1de3a4ab2856b411e45b9b092483c617f27f83338b566be7185f78e85ccffb18",
+      "bytes": 1608,
+      "feature_count": 2
+    },
+    {
+      "file": "widener_entrance.json",
+      "sha256": "4072e60dc6be58bef59b36769895a7d34c49ba744376e751cc1b8aefe2468cd5",
+      "feature_count": 1,
+      "request_url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/POI_Layer_View/FeatureServer/2/query?f=json&objectIds=1727&outFields=objectid,point_of_interest_id,facility_id,name,category_subtype,use_type,source_path,globalid,image_url&outSR=4326&returnGeometry=true",
+      "bytes": 1767,
+      "retrieved_utc": "2026-12-25T17:59:58.0284601+00:00"
+    },
+    {
+      "file": "widener_pathways.json",
+      "sha256": "1d9c54cdb938c81a6ad7ab3e297dc4a3a0caf4d5388e01d2385c45af0cb5b950",
+      "feature_count": 10,
+      "request_url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/OtherLayers/FeatureServer/3/query?f=json&objectIds=36848,36956,36957,37388,37390,37391,37393,37395,37397,38766&outFields=objectid,accessible,access_wheelchair,length_3d,pathway_type,travel_direction,update_date&outSR=4326&returnGeometry=true",
+      "bytes": 3989,
+      "retrieved_utc": "2026-12-25T18:00:00.9704371+00:00"
+    },
+    {
+      "file": "widener_gate.json",
+      "sha256": "18b2291e4ff2b72f6c25cb2e9f7cf3a625634ac5267670911e78244cc5de2d16",
+      "feature_count": 1,
+      "request_url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/POI_Layer_View/FeatureServer/5/query?f=json&objectIds=139&outFields=objectid,point_of_interest_id,name,category_subtype,source_path,globalid&outSR=4326&returnGeometry=true",
+      "bytes": 1315,
+      "retrieved_utc": "2026-12-25T18:00:03.6790219+00:00"
+    }
+  ]
+}

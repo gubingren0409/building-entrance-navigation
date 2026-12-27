@@ -1,0 +1,7 @@
+[
+ {
+  "url": "https://mapprod.cadm.harvard.edu/server/rest/services/Hosted/OtherLayers/FeatureServer/3/query?f=json&geometry=-71.1188,42.368,-71.103,42.385&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid,accessible,pathway_type,travel_direction&outSR=4326&returnGeometry=true",
+  "file": "walk0.json",
+  "sha": "e46af4925a868cbb2bc8f57db0499a57b24658e860d868a6c7501269ad74d0ee"
+ }
+]
