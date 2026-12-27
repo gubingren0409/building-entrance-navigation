@@ -63,10 +63,16 @@
 ```powershell
 .\.venv\Scripts\python.exe -B restore.py
 .\.venv\Scripts\python.exe -B -m unittest discover -s demo/engine -p "test_harvard*.py"
-.\.venv\Scripts\python.exe -B demo/check_lamont.py runs/lamont
 Push-Location demo/engine
 ..\..\.venv\Scripts\python.exe -B run_all_tests.py ../../baseline_run
 Pop-Location
+```
+
+拉蒙特的独立回归会运行真实 YOLO。仅装轻量版时请跳过这一步，否则会收到 `MODEL_NOT_READY`。要执行这项回归，先用 Python 3.12 安装完整环境，再选一个新目录。
+
+```powershell
+py -3.12 setup_guide.py --full
+.\.venv\Scripts\python.exe -B demo/check_lamont.py runs/lamont
 ```
 
 先启动 `start-guide.cmd`，另开 PowerShell 运行以下两项。如服务改了端口，同步修改 `--port`。
