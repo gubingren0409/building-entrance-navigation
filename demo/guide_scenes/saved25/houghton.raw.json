@@ -1,0 +1,46 @@
+{
+  "weights_sha256": "e8792464f7a4d59c7a2bb468e4b09c36824c2d4dac96e9221415fc28989d5560",
+  "ultralytics": "8.4.251",
+  "params": {
+    "imgsz": 960,
+    "conf": 0.25,
+    "iou": 0.5,
+    "max_det": 64,
+    "verbose": false
+  },
+  "utc": "2026-12-27T11:51:55.871997+00:00",
+  "image": {
+    "building": "way/29633581",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_HOUGHTON_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "b56ab5e84079063daeb1ae7324d352cf596667ec712e014773bc24dbe57ca7c0",
+    "gdal_geo_transform": [
+      325715.25,
+      0.15,
+      0,
+      4693453.2,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          1435,
+          312,
+          960,
+          960
+        ]
+      }
+    ]
+  },
+  "seconds": 0.10104960016906261,
+  "xyxy_conf_cls": [],
+  "status": "NO_PREDICTION"
+}

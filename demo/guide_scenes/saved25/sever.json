@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29530656",
+  "image_id": "GUIDE_SEVER_MA23",
+  "image_sha256": "62d04a6179a903a658a3df03f2842d4b9254390c975019d44300fdad74038af3",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        554.17626953125,
+        137.8377685546875,
+        665.98193359375,
+        238.38369750976562
+      ],
+      "confidence": 0.4415241479873657
+    },
+    {
+      "prediction_id": "region-1",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        446.694091796875,
+        356.0823669433594,
+        552.4517822265625,
+        452.7550354003906
+      ],
+      "confidence": 0.36446893215179443
+    }
+  ]
+}

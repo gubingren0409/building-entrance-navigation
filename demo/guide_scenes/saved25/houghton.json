@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29633581",
+  "image_id": "GUIDE_HOUGHTON_MA23",
+  "image_sha256": "b56ab5e84079063daeb1ae7324d352cf596667ec712e014773bc24dbe57ca7c0",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": []
+}

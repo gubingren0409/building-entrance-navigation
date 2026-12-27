@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29633562",
+  "image_id": "GUIDE_LEHMAN_MA23",
+  "image_sha256": "dbee7e2bc310612e4363f317af932386f99d9bfa67cdd90d44b261b2c8db8e55",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        542.4020385742188,
+        329.97125244140625,
+        637.3778686523438,
+        423.22589111328125
+      ],
+      "confidence": 0.3454822301864624
+    }
+  ]
+}

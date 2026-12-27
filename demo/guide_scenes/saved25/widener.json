@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29725638",
+  "image_id": "GUIDE_WIDENER_MA23",
+  "image_sha256": "dd628e9b54523d24ae1db5ac71f97eccda85b304bba0618932e4bf6fa272e1e3",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": []
+}

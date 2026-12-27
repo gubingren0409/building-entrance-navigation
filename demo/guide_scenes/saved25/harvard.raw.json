@@ -1,0 +1,65 @@
+{
+  "weights_sha256": "e8792464f7a4d59c7a2bb468e4b09c36824c2d4dac96e9221415fc28989d5560",
+  "ultralytics": "8.4.251",
+  "params": {
+    "imgsz": 960,
+    "conf": 0.25,
+    "iou": 0.5,
+    "max_det": 64,
+    "verbose": false
+  },
+  "utc": "2026-12-27T11:51:55.871997+00:00",
+  "image": {
+    "building": "way/29934296",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_HARVARD_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "653b65765c0a2bd22705e6e50bfe08fbaef29dd33f537ae9e79302fb8a7a7260",
+    "gdal_geo_transform": [
+      325532.4,
+      0.15,
+      0,
+      4693641.6,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          216,
+          9056,
+          960,
+          944
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          216,
+          0,
+          960,
+          16
+        ]
+      }
+    ]
+  },
+  "seconds": 0.38198070018552244,
+  "xyxy_conf_cls": [
+    [
+      412.609619140625,
+      493.9458312988281,
+      536.9412841796875,
+      604.79296875,
+      0.5437275767326355,
+      0.0
+    ]
+  ],
+  "status": "OK"
+}

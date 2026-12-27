@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29824107",
+  "image_id": "GUIDE_MATTHEWS_MA23",
+  "image_sha256": "69babfbf398a6411703424ace3b1b6201301c49a1c510de097ba1421f71a4dfa",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        602.2005615234375,
+        381.3336486816406,
+        703.8726806640625,
+        478.9874572753906
+      ],
+      "confidence": 0.3292958736419678
+    },
+    {
+      "prediction_id": "region-1",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        351.8728942871094,
+        666.7220458984375,
+        446.9494934082031,
+        759.6988525390625
+      ],
+      "confidence": 0.2629871964454651
+    },
+    {
+      "prediction_id": "region-2",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        528.84765625,
+        109.33170318603516,
+        642.6884765625,
+        209.43759155273438
+      ],
+      "confidence": 0.2605481743812561
+    }
+  ]
+}

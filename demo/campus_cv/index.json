@@ -1,0 +1,125 @@
+{
+  "sever": {
+    "building": "way/29530656",
+    "crs": "EPSG:6348",
+    "image_id": "SEVER_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "62d04a6179a903a658a3df03f2842d4b9254390c975019d44300fdad74038af3",
+    "gdal_geo_transform": [
+      325755.45,
+      0.15,
+      0,
+      4693582.35,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          1703,
+          9451,
+          960,
+          549
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          1703,
+          0,
+          960,
+          411
+        ]
+      }
+    ]
+  },
+  "university": {
+    "building": "way/29530618",
+    "crs": "EPSG:6348",
+    "image_id": "UNIVERSITY_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "03203e2143ee9050424b536c7adf1f360d9654a72315e74de971a976d2467d7b",
+    "gdal_geo_transform": [
+      325624.35,
+      0.15,
+      0,
+      4693595.7,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          829,
+          9362,
+          960,
+          638
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          829,
+          0,
+          960,
+          322
+        ]
+      }
+    ]
+  },
+  "harvard": {
+    "building": "way/29934296",
+    "crs": "EPSG:6348",
+    "image_id": "HARVARD_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "653b65765c0a2bd22705e6e50bfe08fbaef29dd33f537ae9e79302fb8a7a7260",
+    "gdal_geo_transform": [
+      325532.4,
+      0.15,
+      0,
+      4693641.6,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          216,
+          9056,
+          960,
+          944
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          216,
+          0,
+          960,
+          16
+        ]
+      }
+    ]
+  }
+}
