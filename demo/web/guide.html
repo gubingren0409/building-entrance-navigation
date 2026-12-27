@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>门径 · 哈佛校园步行导航</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/guide.css">
+<script type="module" src="/guide.js"></script>
+</head>
+<body>
+<main>
+  <aside id="panel">
+    <header><span class="logo" data-icon="route"></span><strong>门径</strong><span class="city">哈佛校园</span>
+      <button id="help" aria-label="使用说明" data-icon="help"></button></header>
+    <div class="scroll">
+      <section class="settings">
+        <div class="locations">
+          <div class="line"><i class="dot blue"></i><button id="start">在地图上选择起点</button>
+            <button id="reset" aria-label="重新选择起点" title="重新选择起点" data-icon="reset"></button></div>
+          <div class="line"><i class="dot red"></i><select id="dest" aria-label="目的地" disabled>
+            <option value="" disabled selected>选择目的地</option>
+            <option value="widener">怀德纳图书馆</option><option value="lamont">拉蒙特图书馆</option>
+            <option value="houghton">霍顿图书馆</option>
+          </select></div>
+        </div>
+        <div class="profile"><span data-icon="person"></span><select id="who" aria-label="通行身份">
+          <option value="harvard_id">哈佛持证人</option><option value="visitor">访客</option></select></div>
+      </section>
+      <section id="begin">
+        <h2>从哪里出发？</h2><p>点选地图上的步道，或使用下方起点。</p>
+        <div id="origins"></div>
+      </section>
+      <section id="places" hidden><h2>你要去哪里？</h2><div id="place-list"></div></section>
+      <button id="pick" class="row" hidden><span data-icon="route"></span><span id="selection">选择入口</span><small>更换入口</small><span data-icon="right"></span></button>
+      <button id="room" hidden></button>
+      <div id="closed-note" hidden role="status"></div>
+      <div id="summary" aria-live="polite"></div>
+      <section id="journey" hidden>
+        <div id="change"></div>
+        <button id="follow" class="primary"><span data-icon="nav"></span><span id="follow-label">开始步行导航</span></button>
+        <details id="directions"><summary>步行指引</summary><ol id="legs"></ol></details>
+      </section>
+      <button id="alerts" class="row" hidden><span data-icon="bell"></span><span id="news">通行公告</span><b id="count"></b><span data-icon="right"></span></button>
+      <button id="vision" class="row" hidden><span data-icon="scan"></span><span id="vision-title">入口位置</span><small id="cvtag">查看航片</small><span data-icon="right"></span></button>
+      <section id="arrival" hidden>
+        <div class="heading"><h2>入口实景</h2><button id="last">查看末段 <span data-icon="expand"></span></button></div>
+        <button id="photo" aria-label="放大入口照片"><img id="picture" alt="目标入口"><span data-icon="expand"></span></button>
+        <h3 id="door"></h3><div id="credit"></div>
+      </section>
+    </div>
+  </aside>
+  <section id="map" aria-label="步行地图">
+    <canvas id="canvas" tabindex="0" aria-label="点击步道设起点，拖动平移，滚动缩放"></canvas>
+    <div id="aerial-doors" hidden></div>
+    <button id="aerial-back" class="floating" hidden>返回选门</button>
+    <div class="mode floating"><button id="replay" aria-pressed="true">事件回放</button><button id="live" aria-pressed="false">实时导航</button></div>
+    <button class="floating" id="layer" hidden><img src="/U5_MA23.png" alt=""><span>航片</span></button>
+    <div id="tools" class="floating">
+      <button id="fit" data-icon="focus" aria-label="全览路线" title="全览路线"></button>
+      <button id="plus" data-icon="plus" aria-label="放大"></button>
+      <button id="minus" data-icon="minus" aria-label="缩小"></button>
+    </div>
+    <div id="message" hidden role="status"></div>
+    <section id="clock" class="floating" hidden>
+      <div class="clocktop">
+        <select id="story" aria-label="回放事件"></select>
+        <span id="date"></span>
+      </div>
+      <div id="timeline"><button id="play" aria-label="自动播放" data-icon="play"></button><div id="frames"></div></div>
+      <div id="basis"></div>
+    </section>
+    <section id="inspect" hidden class="floating">
+      <div class="heading"><h2>航片入口识别</h2><button id="close-cv" data-icon="close" aria-label="关闭航片"></button></div>
+      <div class="cvline"><select id="method" aria-label="识别方式"></select><button id="detect">运行</button></div>
+      <p id="outcome" aria-live="polite"></p><div id="compare"></div>
+      <button id="apply" class="primary">返回路线</button>
+    </section>
+    <footer><span id="scale"></span><span id="aerial-credit" hidden>MassGIS 2023 · EOTSS　</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></footer>
+  </section>
+</main>
+<dialog id="picker" aria-labelledby="pick-title">
+  <div class="heading"><h2 id="pick-title">选择入口</h2><button id="cancel-pick" aria-label="关闭入口选择" data-icon="close"></button></div>
+  <p id="pick-from"></p><div id="pick-notice" hidden></div>
+  <div id="door-list" aria-live="polite"></div>
+  <div id="cv-result" hidden><canvas width="210" height="152" id="thumbnail"></canvas><div><b>入口航片</b><p id="cv-text"></p><button id="cv-open">查看航片</button></div></div>
+  <div id="credits"></div>
+</dialog>
+<dialog id="modal"><div class="heading"><h2 id="title"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div><div id="content"></div></dialog>
+</body>
+</html>
