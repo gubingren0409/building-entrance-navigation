@@ -1,0 +1,24 @@
+{
+  "id": "E05_WINTER_2026_27",
+  "source": "https://accessibility.harvard.edu/campus-access",
+  "public_source": "https://www.harvard.edu/visit/",
+  "observed_on": "2026-12-25",
+  "start": "2026-12-18T19:00:00-05:00",
+  "end": "2027-01-04T06:00:00-05:00",
+  "public_from": "2026-12-24",
+  "public_through": "2027-01-03",
+  "entry_list_exhaustive": true,
+  "permitted_entry_gates": [
+    "Johnston",
+    "Meyer (Thayer)",
+    "Solomon",
+    "Sever",
+    "Wadsworth",
+    "Widener"
+  ],
+  "timing_basis": "Observed Harvard Accessibility winter recess schedule. Calendar year inferred from the reviewed edition and matching weekdays. Harvard Visit confirms public access during the Visitor Center recess. Both are published schedules.",
+  "status_basis": "Official pages reviewed in web search on 2026-12-25. The accessibility endpoint returns 403 to direct polling. This is a reviewed dated reference, not a direct feed.",
+  "mapped_gate": "Solomon",
+  "gate_oid": 134,
+  "pathway_oid": 36905
+}

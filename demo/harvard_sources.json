@@ -1,0 +1,46 @@
+[
+  {
+    "id": "E08",
+    "url": "https://1776.history.fas.harvard.edu/event/america-250-harvard-390-celebration?occ_id=0"
+  },
+  {
+    "id": "E01",
+    "url": "https://www.hupd.harvard.edu/news/2026/12/timely-warning-bomb-threat-lamont-library"
+  },
+  {
+    "id": "E02",
+    "url": "https://news.harvard.edu/gazette/story/2002/10/in-brief-37/",
+    "title": "Widener main entrance closure · 2002 archive"
+  },
+  {
+    "id": "E03",
+    "url": "https://news.harvard.edu/gazette/story/2003/04/main-entrance-first-floor-of-widener-library-reopens-april-14/",
+    "title": "Widener planned reopening · 2003 archive"
+  },
+  {
+    "id": "E07",
+    "url": "https://www.cambridgema.gov/departments/transportation/news/2026/06/bowstreetpedestrianization"
+  },
+  {
+    "id": "E06",
+    "url": "https://www.cambridgema.gov/departments/publicworks/news/2026/09/harvardsquaresupercrosswalkimprovements"
+  },
+  {
+    "id": "KIOSK_PROJECT",
+    "url": "https://www.cambridgema.gov/departments/publicworks/cityprojects/2021/harvardsquarekioskandplaza",
+    "title": "Harvard Square plaza works",
+    "project_updates": true
+  },
+  {
+    "id": "E05",
+    "url": "https://accessibility.harvard.edu/campus-access"
+  },
+  {
+    "id": "LAMONT_ACCESS",
+    "url": "https://library.harvard.edu/libraries/lamont/accessibility"
+  },
+  {
+    "id": "D01",
+    "url": "https://libcal.library.harvard.edu/hours/"
+  }
+]

@@ -13,3 +13,9 @@
 /demo/local/**/*.png binary
 
 /demo/lamont/** -text
+
+/demo/guide_scenes/*.png binary
+/demo/campus_cv/*.png binary
+/demo/web/entrance_photos/*.jpg binary
+/demo/**/*.json -text whitespace=cr-at-eol
+/demo/*.json -text whitespace=cr-at-eol

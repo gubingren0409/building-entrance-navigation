@@ -1,0 +1,310 @@
+{
+  "harvard": {
+    "building": "way/29934296",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_HARVARD_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "653b65765c0a2bd22705e6e50bfe08fbaef29dd33f537ae9e79302fb8a7a7260",
+    "gdal_geo_transform": [
+      325532.4,
+      0.15,
+      0,
+      4693641.6,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          216,
+          9056,
+          960,
+          944
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          216,
+          0,
+          960,
+          16
+        ]
+      }
+    ]
+  },
+  "matthews": {
+    "building": "way/29824107",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_MATTHEWS_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "69babfbf398a6411703424ace3b1b6201301c49a1c510de097ba1421f71a4dfa",
+    "gdal_geo_transform": [
+      325533.45,
+      0.15,
+      0,
+      4693554.75,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          223,
+          9635,
+          960,
+          365
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          223,
+          0,
+          960,
+          595
+        ]
+      }
+    ]
+  },
+  "lehman": {
+    "building": "way/29633562",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_LEHMAN_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "dbee7e2bc310612e4363f317af932386f99d9bfa67cdd90d44b261b2c8db8e55",
+    "gdal_geo_transform": [
+      325506.15,
+      0.15,
+      0,
+      4693504.65,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          41,
+          9969,
+          960,
+          31
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          41,
+          0,
+          960,
+          929
+        ]
+      }
+    ]
+  },
+  "straus": {
+    "building": "way/29789621",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_STRAUS_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "ae0d922cd08964811b40d6e05eaa89681c3e4ec0592ee56da241565f1c560a03",
+    "gdal_geo_transform": [
+      325500.0,
+      0.15,
+      0,
+      4693564.2,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          0,
+          9572,
+          960,
+          428
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          0,
+          0,
+          960,
+          532
+        ]
+      }
+    ]
+  },
+  "sever": {
+    "building": "way/29530656",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_SEVER_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "62d04a6179a903a658a3df03f2842d4b9254390c975019d44300fdad74038af3",
+    "gdal_geo_transform": [
+      325755.45,
+      0.15,
+      0,
+      4693582.35,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          1703,
+          9451,
+          960,
+          549
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          1703,
+          0,
+          960,
+          411
+        ]
+      }
+    ]
+  },
+  "university": {
+    "building": "way/29530618",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_UNIVERSITY_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "03203e2143ee9050424b536c7adf1f360d9654a72315e74de971a976d2467d7b",
+    "gdal_geo_transform": [
+      325624.35,
+      0.15,
+      0,
+      4693595.7,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          829,
+          9362,
+          960,
+          638
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          829,
+          0,
+          960,
+          322
+        ]
+      }
+    ]
+  },
+  "widener": {
+    "building": "way/29725638",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_WIDENER_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "dd628e9b54523d24ae1db5ac71f97eccda85b304bba0618932e4bf6fa272e1e3",
+    "gdal_geo_transform": [
+      325670.4,
+      0.15,
+      0,
+      4693484.4,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          1136,
+          104,
+          960,
+          960
+        ]
+      }
+    ]
+  },
+  "houghton": {
+    "building": "way/29633581",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_HOUGHTON_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "b56ab5e84079063daeb1ae7324d352cf596667ec712e014773bc24dbe57ca7c0",
+    "gdal_geo_transform": [
+      325715.25,
+      0.15,
+      0,
+      4693453.2,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          1435,
+          312,
+          960,
+          960
+        ]
+      }
+    ]
+  }
+}

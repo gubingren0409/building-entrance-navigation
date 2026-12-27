@@ -1,2 +1,4 @@
 -r demo/engine/requirements.txt
-
+playwright==1.66.1
+tzdata>=2025.2; sys_platform == "win32"
+pymupdf==1.28.0

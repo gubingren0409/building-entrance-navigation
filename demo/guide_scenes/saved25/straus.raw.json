@@ -1,0 +1,65 @@
+{
+  "weights_sha256": "e8792464f7a4d59c7a2bb468e4b09c36824c2d4dac96e9221415fc28989d5560",
+  "ultralytics": "8.4.251",
+  "params": {
+    "imgsz": 960,
+    "conf": 0.25,
+    "iou": 0.5,
+    "max_det": 64,
+    "verbose": false
+  },
+  "utc": "2026-12-27T11:51:55.871997+00:00",
+  "image": {
+    "building": "way/29789621",
+    "crs": "EPSG:6348",
+    "image_id": "GUIDE_STRAUS_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "ae0d922cd08964811b40d6e05eaa89681c3e4ec0592ee56da241565f1c560a03",
+    "gdal_geo_transform": [
+      325500.0,
+      0.15,
+      0,
+      4693564.2,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          0,
+          9572,
+          960,
+          428
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          0,
+          0,
+          960,
+          532
+        ]
+      }
+    ]
+  },
+  "seconds": 0.09593830001540482,
+  "xyxy_conf_cls": [
+    [
+      575.9840087890625,
+      728.8978271484375,
+      669.4334716796875,
+      821.4248046875,
+      0.3212725818157196,
+      0.0
+    ]
+  ],
+  "status": "OK"
+}

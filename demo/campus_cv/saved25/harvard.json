@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29934296",
+  "image_id": "HARVARD_MA23",
+  "image_sha256": "653b65765c0a2bd22705e6e50bfe08fbaef29dd33f537ae9e79302fb8a7a7260",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        412.609619140625,
+        493.9458312988281,
+        536.9412841796875,
+        604.79296875
+      ],
+      "confidence": 0.5437275767326355
+    }
+  ]
+}

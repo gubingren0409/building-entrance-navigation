@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvard on foot</title>
+<link rel="stylesheet" href="/walk.css">
+<script type="module" src="/walk.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="identity"><span class="mark" aria-hidden="true">↗</span><span>Harvard on foot</span></div>
+  <a href="/lamont">Entrance research</a>
+</header>
+<main>
+  <section class="route-panel" aria-label="Route settings">
+    <p class="location">CAMBRIDGE, MASSACHUSETTS</p>
+    <h1>Walk to the door.</h1>
+    <form id="settings">
+      <label for="destination">Destination</label>
+      <select id="destination">
+        <option value="widener">Widener Library</option>
+        <option value="lamont">Lamont Library</option>
+        <option value="houghton">Houghton Library</option>
+        <option value="yard_entry">Harvard Yard · find an open entrance</option>
+        <option value="solomon_gate">Harvard Yard via Solomon Gate</option>
+        <option value="morgan_gate">Harvard Yard via Morgan Gate</option>
+        <option value="johnston_gate">Harvard Yard via Johnston Gate</option>
+        <option id="hks-destination" value="hks_wexner_courtyard" disabled hidden>Harvard Kennedy School · Wexner</option>
+      </select>
+      <div id="lamont-purpose" hidden>
+        <label for="lamont-visit">Visit purpose</label>
+        <select id="lamont-visit">
+          <option value="">General Lamont access</option>
+          <option value="woodberry">Woodberry Poetry Room</option>
+        </select>
+      </div>
+      <label for="identity">Access profile</label>
+      <select id="identity">
+        <option value="unknown">Choose access</option>
+        <option value="harvard_id">Harvard ID holder</option>
+        <option value="visitor">Visitor</option>
+      </select>
+      <label class="check"><input type="checkbox" id="step-free"> Avoid mapped steps</label>
+      <button type="submit" id="navigate" disabled>Start walking directions</button>
+    </form>
+    <div id="route-summary" class="summary" aria-live="polite">
+      <strong>Choose your position</strong>
+      <p>Tap a walking path on the map. Tap again as you move to update your route.</p>
+    </div>
+    <section id="plaza-construction" class="yard-advisory" aria-label="Harvard Square Plaza work" hidden>
+      <strong><a id="plaza-source" target="_blank" rel="noopener">Cambridge Public Works · Harvard Square Plaza</a></strong>
+      <p id="plaza-work-week"></p>
+      <p id="plaza-route-note"></p>
+    </section>
+    <section id="sidewalk-permit-alert" class="yard-advisory" aria-live="polite" hidden>
+      <strong id="sidewalk-permit-title">City work permits near this walk</strong>
+      <ul id="sidewalk-permit-addresses"></ul>
+      <p>Permit addresses are shown on the map. Check signs for current hours and the affected sidewalk.</p>
+    </section>
+    <div id="walkway-option" class="yard-advisory" hidden>
+      <p id="walkway-preference"></p>
+      <select id="walkway-scope" aria-label="Sidewalk to avoid" hidden></select>
+      <button id="toggle-walkway" type="button">Avoid this sidewalk</button>
+    </div>
+    <div id="arrival" hidden></div>
+    <details id="entrance-options" hidden>
+      <summary>Entrance locations</summary>
+      <ul id="entrance-list"></ul>
+    </details>
+    <details id="eliot-house-advisory" hidden>
+      <summary>Memorial Drive construction · Eliot House</summary>
+      <p id="eliot-house-status" aria-live="polite"></p>
+      <p id="eliot-house-timing" class="advisory-timing"></p>
+      <div class="advisory-links"><a id="eliot-house-source" target="_blank" rel="noopener">Harvard notice</a>
+        <a id="eliot-house-diagram" target="_blank" rel="noopener">Official construction map</a></div>
+      <button id="river-coverage-map" type="button" hidden>Show river-side routing coverage</button>
+    </details>
+    <details id="walking-steps" hidden>
+      <summary>Walking directions</summary>
+      <ol id="steps"></ol>
+    </details>
+    <details id="source-box">
+      <summary>Official source checks</summary>
+      <p id="schedule-status">Checking the Harvard Library calendar…</p>
+      <p id="gate-status" hidden></p>
+      <div id="dexter-entry" class="yard-advisory" hidden>
+        <p id="dexter-status"></p>
+        <button id="dexter-alternate" type="button">Find an alternative to Dexter Gate</button>
+      </div>
+      <ul id="sources"></ul>
+    </details>
+    <details id="eliot-advisory" hidden>
+      <summary>Riverfront advisory · Eliot Bridge</summary>
+      <p id="eliot-status"></p>
+      <p id="eliot-timing" class="advisory-timing"></p>
+      <canvas id="eliot-map" width="560" height="310" role="img"
+              aria-label="Eliot Bridge diagram showing the north sidewalk, south sidewalk and approximate Cambridge tunnel location"></canvas>
+      <ul class="advisory-legend">
+        <li class="eliot-north">North sidewalk</li>
+        <li class="eliot-tunnel">Cambridge tunnel · approximate</li>
+        <li class="eliot-south">South sidewalk · map context</li>
+      </ul>
+      <p id="eliot-guidance"></p>
+      <div class="advisory-links"><a id="eliot-source" target="_blank" rel="noopener">MassDOT notice</a>
+        <a id="eliot-detour" target="_blank" rel="noopener">Official detour map</a></div>
+    </details>
+  </section>
+  <section class="map-panel" aria-label="Harvard pedestrian map">
+    <canvas id="campus" aria-label="Map. Drag to pan, scroll to zoom, click to locate." tabindex="0"></canvas>
+    <div class="map-label"><span class="direction" aria-hidden="true">↑ N</span><span id="map-area">HARVARD YARD</span></div>
+    <div class="map-buttons">
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="fit" type="button" aria-label="Reset map view">↺</button>
+      <button id="jfk-map" type="button" aria-label="Show JFK riverfront approaches" hidden>JFK</button>
+      <button id="quincy-map" type="button" aria-label="Choose a Quincy Street start" hidden>Quincy</button>
+      <button id="hks-map" type="button" aria-label="Show Harvard Kennedy School courtyard walkway" hidden>HKS</button>
+    </div>
+    <div class="map-footer">
+      <span id="scale">50 m</span>
+      <span id="river-coverage-key" hidden>··· Connection unverified</span>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

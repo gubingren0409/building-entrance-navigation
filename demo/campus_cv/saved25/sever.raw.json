@@ -1,0 +1,73 @@
+{
+  "weights_sha256": "e8792464f7a4d59c7a2bb468e4b09c36824c2d4dac96e9221415fc28989d5560",
+  "ultralytics": "8.4.251",
+  "params": {
+    "imgsz": 960,
+    "conf": 0.25,
+    "iou": 0.5,
+    "max_det": 64,
+    "verbose": false
+  },
+  "utc": "2026-12-27T11:21:58.192625+00:00",
+  "image": {
+    "building": "way/29530656",
+    "crs": "EPSG:6348",
+    "image_id": "SEVER_MA23",
+    "size_wh": [
+      960,
+      960
+    ],
+    "png_sha256": "62d04a6179a903a658a3df03f2842d4b9254390c975019d44300fdad74038af3",
+    "gdal_geo_transform": [
+      325755.45,
+      0.15,
+      0,
+      4693582.35,
+      0,
+      -0.15
+    ],
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS",
+    "sources": [
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255935.zip",
+        "sha256": "0039794fc75dec6e84a13bf3e9d9bf065f5e41b8bf27177da0c4321a635d0b7e",
+        "window": [
+          1703,
+          9451,
+          960,
+          549
+        ]
+      },
+      {
+        "url": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/images/coq2023_15cm_jp2/19TCG255920.zip",
+        "sha256": "05690563b13b38644c0241a89f91d818e6e85f511eba723b34ecb96150f2ea33",
+        "window": [
+          1703,
+          0,
+          960,
+          411
+        ]
+      }
+    ]
+  },
+  "seconds": 0.8932248998899013,
+  "xyxy_conf_cls": [
+    [
+      554.17626953125,
+      137.8377685546875,
+      665.98193359375,
+      238.38369750976562,
+      0.4415241479873657,
+      0.0
+    ],
+    [
+      446.694091796875,
+      356.0823669433594,
+      552.4517822265625,
+      452.7550354003906,
+      0.36446893215179443,
+      0.0
+    ]
+  ],
+  "status": "OK"
+}

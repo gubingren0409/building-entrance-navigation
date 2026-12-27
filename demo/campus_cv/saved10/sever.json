@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29530656",
+  "image_id": "SEVER_MA23",
+  "image_sha256": "62d04a6179a903a658a3df03f2842d4b9254390c975019d44300fdad74038af3",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        554.17626953125,
+        137.8377685546875,
+        665.98193359375,
+        238.38369750976562
+      ],
+      "confidence": 0.4415241479873657
+    },
+    {
+      "prediction_id": "region-1",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        446.694091796875,
+        356.0823669433594,
+        552.4517822265625,
+        452.7550354003906
+      ],
+      "confidence": 0.36446893215179443
+    },
+    {
+      "prediction_id": "region-2",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        407.7632751464844,
+        823.8824462890625,
+        498.5981750488281,
+        913.862060546875
+      ],
+      "confidence": 0.2352353185415268
+    },
+    {
+      "prediction_id": "region-3",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        779.6488037109375,
+        269.2716369628906,
+        866.0457763671875,
+        358.7315368652344
+      ],
+      "confidence": 0.15671512484550476
+    },
+    {
+      "prediction_id": "region-4",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        22.51510238647461,
+        82.93125915527344,
+        130.98873901367188,
+        183.4837188720703
+      ],
+      "confidence": 0.13775570690631866
+    },
+    {
+      "prediction_id": "region-5",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        188.1419677734375,
+        522.3912353515625,
+        274.982421875,
+        611.500732421875
+      ],
+      "confidence": 0.1295119822025299
+    },
+    {
+      "prediction_id": "region-6",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        335.6916809082031,
+        686.3951416015625,
+        439.5029602050781,
+        785.6849365234375
+      ],
+      "confidence": 0.12906602025032043
+    },
+    {
+      "prediction_id": "region-7",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        701.9567260742188,
+        258.9307861328125,
+        849.2216186523438,
+        388.7291259765625
+      ],
+      "confidence": 0.12152709811925888
+    },
+    {
+      "prediction_id": "region-8",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        479.96697998046875,
+        784.62353515625,
+        581.3540649414062,
+        881.73828125
+      ],
+      "confidence": 0.11905446648597717
+    },
+    {
+      "prediction_id": "region-9",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        127.38177490234375,
+        334.0505676269531,
+        230.2789306640625,
+        438.3005676269531
+      ],
+      "confidence": 0.11510422080755234
+    },
+    {
+      "prediction_id": "region-10",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        254.8619384765625,
+        379.0050048828125,
+        350.2069091796875,
+        470.258056640625
+      ],
+      "confidence": 0.10844708979129791
+    }
+  ]
+}

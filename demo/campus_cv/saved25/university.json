@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29530618",
+  "image_id": "UNIVERSITY_MA23",
+  "image_sha256": "03203e2143ee9050424b536c7adf1f360d9654a72315e74de971a976d2467d7b",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        542.5575561523438,
+        220.72665405273438,
+        657.9968872070312,
+        320.6707458496094
+      ],
+      "confidence": 0.6792588233947754
+    },
+    {
+      "prediction_id": "region-1",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        383.49530029296875,
+        566.3490600585938,
+        502.60247802734375,
+        673.0939331054688
+      ],
+      "confidence": 0.47360026836395264
+    }
+  ]
+}

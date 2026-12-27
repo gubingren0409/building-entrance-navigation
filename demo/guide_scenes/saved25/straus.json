@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "building_id": "way/29789621",
+  "image_id": "GUIDE_STRAUS_MA23",
+  "image_sha256": "ae0d922cd08964811b40d6e05eaa89681c3e4ec0592ee56da241565f1c560a03",
+  "image_width": 960,
+  "image_height": 960,
+  "pixel_convention": "edge_xy",
+  "coordinate_frame": "original",
+  "model_version": "YOLO11n-e8792464f7a4",
+  "predictions": [
+    {
+      "prediction_id": "region-0",
+      "class_name": "entrance_region",
+      "geometry_type": "bbox_xyxy",
+      "values": [
+        575.9840087890625,
+        728.8978271484375,
+        669.4334716796875,
+        821.4248046875
+      ],
+      "confidence": 0.3212725818157196
+    }
+  ]
+}

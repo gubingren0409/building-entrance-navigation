@@ -80,10 +80,17 @@ if __name__ == "__main__":
     parser.add_argument("weights", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--conf", type=float, default=0.25)
-    parser.add_argument("--scene", choices=("U4", "U5", "LAMONT"))
+    parser.add_argument("--scene", choices=("U4", "U5", "LAMONT", "HALLS", "sever", "university", "harvard",
+                                           "lehman","matthews","straus","widener","houghton"))
     parser.add_argument("--imgsz", type=int, default=640)
     args = parser.parse_args()
     demo = Path(__file__).resolve().parents[1] / "demo"
+    if args.scene and args.scene not in ("U4","U5","LAMONT"):
+        root = demo / "guide_scenes"
+        halls = json.loads((root / "index.json").read_bytes())
+        scenes = halls if args.scene == "HALLS" else {args.scene: halls[args.scene]}
+        predict(args.weights, root, scenes, args.output, args.conf, args.imgsz)
+        sys.exit(0)
     index = json.loads((demo / "engine/CV_HANDOFF/massgis.json").read_bytes())
     if args.scene == 'LAMONT':
         root = demo / 'lamont'

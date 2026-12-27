@@ -31,3 +31,8 @@ __pycache__/
 *.tif*
 *.onnx
 *.pth
+
+/campus-geometry/
+/.venv*/
+/.ruff_cache/
+/demo/web/entrance_photos/lehman-facade.jpg

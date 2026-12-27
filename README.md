@@ -1,10 +1,50 @@
 # 门径 · 建筑入口定位与步行导航
 
+把地图上的起点接到具体的建筑入口。统一导航页可以选门、比较预计步行距离与时间、查看入口实景和航片，并在可执行的通行限制生效时重新规划。原有的拉蒙特图书馆、U4/U5 航片与末段导航实验继续保留。
+
+| 想做什么 | 地址 | 启动方式 |
+| --- | --- | --- |
+| 演示选门、封闭、绕行、换门和恢复 | [统一导航](http://127.0.0.1:8926/guide) | 先按下方安装，再运行 `start-guide.cmd` |
+| 查看步行图、公告来源及通行状态 | [步行研究页](http://127.0.0.1:8926/walk) | 与统一导航共用服务 |
+| 演示 Lamont 补走、接续与直达 | [拉蒙特实验](http://127.0.0.1:8926/lamont) | 同上，原版 `start.cmd` 也保留 |
+| 查看 U4/U5 预测与人工框对照 | [航片实验](http://127.0.0.1:8926/) | 同上，本机推理选用完整安装 |
+
+## 快速启动统一导航
+
+Windows 10/11，64 位 Python 3.12。首次安装需要联网并能访问 Python 包源和哈佛校园地图服务。在具备仓库权限的账号下克隆，或在 GitHub 选择 **Code → Download ZIP** 并完整解压。使用 ZIP 时从含有 `setup_guide.py` 的目录打开 PowerShell，跳过前两行。
+
+```powershell
+git clone https://github.com/gubingren0409/building-entrance-navigation.git
+cd building-entrance-navigation
+py -3.12 setup_guide.py
+.\start-guide.cmd
+```
+
+如果没有 `py -3.12`，已安装 [uv](https://docs.astral.sh/uv/) 的同学可以用 `uv run --no-project --python 3.12 python setup_guide.py` 替代安装命令。如果 `python --version` 已显示 3.12，也可以直接运行 `python setup_guide.py`。出现 **Ready** 后再启动。以后直接双击 `start-guide.cmd`，停止用 Ctrl+C。
+
+- 默认安装使用随库冻结预测，现场计算入口关联与路线，无需 GPU。需要实际运行本机 YOLO 时，再执行 `py -3.12 setup_guide.py --full`，重启服务。完整安装会另建 CPU 推理环境。
+- 端口被占用时运行 `.\start-guide.cmd --port 8930`，打开 `http://127.0.0.1:8930/guide`。加 `--quiet` 可禁止自动打开网页。
+- Linux/macOS 可尝试 `python3.12 setup_guide.py` 和 `.venv/bin/python -B guide.py`。本次验收平台为 Windows。
+- 校方校园图、步道和莱曼楼照片在安装时从来源网站取回并校验。校园数据缺失或版本变化时，先检查网络并重试。请保留摘要检查。原教学页面可以独立安装和启动，见下方原版说明。
+
+## 两分钟演示
+
+1. 打开「事件回放」，选择 **Johnston Gate 西侧 → 怀德纳图书馆**。比较北门与马萨诸塞大道自动门的实景、路程和时间，选择北门。
+2. 用底部时间轴依次查看院门关闭、恢复和目标门关闭。关注地图上经过的院门、终点和通行公告。再试闭馆时段，查看到门外和可入馆的区别。
+3. 打开「通行公告 → 解读其他公告」，粘贴 `Maple Street will be closed to vehicles. Pedestrian traffic will be maintained.`，查看机动车限制。手动解读不会更改路线。
+4. 切换「实时导航」，点选校园步道作为起点，再选建筑和门。走到新位置后重新点图即可更新余程，无需 GPS。网页只使用已接入来源，公告缺失、访问失败或时间不明均不保证现场开放。
+
+统一页提供 8 栋已匹配建筑。照片可能只显示建筑立面，航片候选与校方步道末端只辅助定位。导航目标为室外入口附近，入楼权限以现场为准。回放有独立的时钟、权限和演示事件，不能作为实时路况。
+
+[功能分工、实验结果与复验命令](HARVARD_WALK.md) · [素材与许可](NOTICE.md) · [原版实验摘要](EXPERIMENT_SUMMARY.md)
+
+## 原版教学演示
+
 从建筑附近走到入口外侧。运行本地交互地图，回放 OSRM 步行导航，再用有向步行网络求解到候选门外的剩余路线。出发前可比较同图接续与直达。固定场景、示例、路网和测试随仓库提供。无需另配地图服务、影像、模型、GPU 或历史工程。
 
-## 快速启动
+### 安装原版教学演示
 
-使用有仓库权限的账号和 64 位 Python 3.12。先确认 `python --version` 显示 3.12。下列命令拉取包含最终模型和配套影像的分支。
+使用有仓库权限的账号和 64 位 Python 3.12。先确认 `python --version` 显示 3.12。下列命令拉取包含最终模型和配套影像的默认分支。
 
 ```powershell
 git clone https://github.com/gubingren0409/building-entrance-navigation.git

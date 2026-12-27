@@ -46,7 +46,9 @@ def original(dest, start):
                 ids=route['legs'][0]['annotation']['nodes'], distance=route['distance'],
                 geometry_m=LineString(line).length)
 
-def detect(conf):
+def detect(conf, scene_id='LAMONT'):
+    if scene_id not in ('LAMONT', 'sever', 'university', 'harvard','lehman','matthews','straus','widener','houghton'):
+        raise ValueError('SCENE')
     if not cv.live_ready('final'):
         raise ValueError('MODEL_NOT_READY')
     script = Path(cv.__file__).with_name('predict.py')
@@ -56,12 +58,12 @@ def detect(conf):
                    YOLO_AUTOINSTALL='false', ULTRALYTICS_SAFE_LOAD='true',
                    OMP_NUM_THREADS='4', MKL_NUM_THREADS='4', CUDA_VISIBLE_DEVICES='-1')
         cmd = [cv.PYTHON,'-I','-B',script,cv.directory('final')/'best.pt',folder,
-               '--scene','LAMONT','--imgsz','960','--conf',str(conf)]
+               '--scene',scene_id,'--imgsz','960','--conf',str(conf)]
         subprocess.run(cmd,env=env,cwd=tmp,check=True,timeout=90)
-        raw = get(folder/'LAMONT.raw.json')
+        raw = get(folder/(scene_id+'.raw.json'))
         if raw['weights_sha256']!=cv.MODELS['final'][0] or raw['params']['conf']!=conf:
             raise ValueError('MODEL_FAILURE')
-        return get(folder/'LAMONT.json'), raw
+        return get(folder/(scene_id+'.json')), raw
 
 def candidates(doc, method):
     rows = contract.validate(doc,'LAMONT',decode)
